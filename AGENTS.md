@@ -2,7 +2,7 @@
 
 <!--
   The project's rulebook for every agent. Rules here; reasons in the PID. About 120 lines, under 8 KB.
-  Last synced with the PID: 2026-12-13 (PID document_version 0.1.10).
+  Last synced with the PID: 2026-12-13 (PID document_version 0.1.11).
 -->
 
 ## Project identity
@@ -22,7 +22,7 @@
 | Distribution | release only |
 
 **What it is:** a backend that cleans a messy payroll CSV, calculates PAYE with the brief's rules, exposes runs and
-exceptions through an API and files the results with a mock gateway. **Status:** active (built 2026-12-12).
+exceptions through an API and files the results with a mock gateway. **Status:** released, `v0.1.0` (2026-12-13).
 
 ## Start here
 

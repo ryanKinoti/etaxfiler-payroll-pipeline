@@ -4,8 +4,8 @@
 
 ## The critical core
 
-These must never break; each has unit tests on every rule and edge case, and each block that builds one gets a
-prover pass (D-0005).
+These must never break; each has unit tests on every rule and edge case. A separate reviewing agent also checked
+the tax, pipeline and gateway blocks (D-0005).
 
 | # | Area | Module | What the tests prove |
 | --- | --- | --- | --- |
@@ -31,7 +31,7 @@ prover pass (D-0005).
   with a copy already running.
 - `tests/fakes.py` — a fake gateway with the real one's idempotency store, which can be told to be down, to lose its
   answers after filing, or to reject a PIN.
-- `tests/fixtures/` — tiny CSVs, one per edge case.
+- Edge-case CSVs are written inline in each test, a few lines each, next to the assertion that uses them.
 - Every test is proven: it fails when the rule it guards is broken on purpose, then passes once restored.
 
 > **DISCLAIMER NOTE:** my usual stored test-run reports (`test-results/`) are not used in this assessment (D-0005);

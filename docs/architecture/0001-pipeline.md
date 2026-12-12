@@ -56,7 +56,6 @@ report on one file.
 | `payroll_records` | employee and month | `UNIQUE (kra_pin, period)`; money as exact decimal text; first and last run |
 | `run_exceptions` | rejected or conflicting row | line number, kind, reasons (JSON list), the row as cleaned (JSON) |
 | `run_log` | cleaning fix or dropped duplicate | line number, detail (JSON) |
-
 | `run_records` | record a run delivered | which records `submit` sends for that run |
 
 The submission tables are described in [0002 Filing with the gateway](0002-gateway-submission.md).

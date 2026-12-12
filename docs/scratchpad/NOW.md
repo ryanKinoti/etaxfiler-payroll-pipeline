@@ -1,14 +1,14 @@
 ---
-updated: 2026-12-13 02:35
+updated: 2026-12-13 02:55
 by: Claude Code (Opus 5.5)
 session: 2026-12-13-claude-review
 ---
 
 # NOW — Etaxfiler payroll pipeline
 
-**Branch:** `v0.1.x--fix/review-findings` · **Last commit:** `v0.1.0-dev.10 - docs(records)` (the commit this file is saved in; not pushed)
+**Branch:** `v0.1.x` · **Last commit:** `v0.1.0 - chore(release)` (the commit this file is saved in; not pushed)
 **Uncommitted:** nothing
-**Docs synced through:** `v0.1.0-dev.10 - docs(records)` (2026-12-13) · **last full:** `v0.1.0-dev.8 - chore(delivery)` (2026-12-12)
+**Docs synced through:** `v0.1.0 - chore(release)` (2026-12-13) · **last full:** `v0.1.0 - chore(release)` (2026-12-13)
 
 ## Objective
 
@@ -18,16 +18,14 @@ E deep understanding (walkthrough from the CSV up, interview prep).
 
 ## In flight
 
-Phases A and B are done (session log items 2–7): every requirement and deliverable in the brief is met; the code is
-not convoluted. On `v0.1.x--fix/review-findings`: the five review fixes (`v0.1.0-dev.9 - fix(output)`), then the
-README "How I worked" note and the voice pass (`v0.1.0-dev.10 - docs(records)`): the public records speak in the
-first person, with no private setup. 275 tests, 100% coverage. The branch is not pushed and has no PR yet; it
-merges into `v0.1.x` before the release.
+Phases A to C are done (session log). PR #9 (review fixes, "How I worked" note, voice pass) is merged into `v0.1.x`.
+The release commit sets every version to `0.1.0`, records the release in PID Section 9 and carries the full
+docs-sync; it is on `v0.1.x`, not pushed. 275 tests, 100% coverage.
 
 ## Open threads
 
-- Push `v0.1.x--fix/review-findings`, open its PR into `v0.1.x`, merge (each on Ryan's yes).
-- Prover — Ryan runs it at the very end, before submission (his decision, 2026-12-13).
+- Prover — Ryan runs it on the release commit before submission (his decision, 2026-12-13).
+- Push `v0.1.x`, release PR `v0.1.x` → `master`, merge, tag `v0.1.0`, make the repository public (each on Ryan's yes).
 - PyCharm may hold old copies of the three `.run` configs (P-0001): if Edit Configurations does not show "Use SDK of
   module", reload them there.
 - Q-0001 — no reply by submission; the D-0003 default stands (README and Q-0001 say so).
@@ -37,6 +35,7 @@ merges into `v0.1.x` before the release.
 - D-0001 … D-0007 — proposed; waiting for Ryan's review of them together.
 - Interview prep (questions and short answers) — kept outside the repository; not written yet (Phase E).
 - Handbook proposals (not made here): the `interviews\` folder area; port 8000 in the port register.
+- `tests/fixtures/` exists as an empty, untracked folder on Ryan's disk only.
 
 ## Watch for
 
@@ -45,6 +44,6 @@ merges into `v0.1.x` before the release.
 
 ## Next step
 
-The release steps, each on Ryan's yes: push the fix branch, PR into `v0.1.x`, merge; release commit
-`v0.1.0 - chore(release)` (full docs-sync first); prover; release PR `v0.1.x` → `master`; tag `v0.1.0`; make the
-repository public; Ryan emails the link. Then Phase E (the walkthrough from the CSV up, interview prep).
+Ryan's prover run on `v0.1.0 - chore(release)`. Then, each on his yes: push `v0.1.x`; the release PR into `master`;
+merge; tag `v0.1.0` and push it; make the repository public; Ryan emails the link. Then Phase E (the walkthrough
+from the CSV up, interview prep).

@@ -10,10 +10,10 @@ annexes: []
 status: active
 confidentiality: public # private on GitHub while it is built, public at submission (D-0005)
 repository: https://github.com/ryanKinoti/etaxfiler-payroll-pipeline
-document_version: 0.1.10
+document_version: 0.1.11
 created: 2026-12-12
 last_updated: 2026-12-13
-project_version: v0.1.0-dev.10
+project_version: v0.1.0
 ---
 
 # PID — Etaxfiler payroll pipeline (assessment, Track B)
@@ -33,15 +33,15 @@ with a mock tax-authority gateway — my answer to the Etaxfiler internship asse
 **Why it exists:** to show, in 6 focused hours, correct data handling, exact tax maths and safe integration that I
 can explain and change live in a 45-minute interview.
 
-**Phase:** release — all eight blocks were built on 2026-12-12 between 11:00 and 12:38 EAT, and reviewed on
-2026-12-13 before release.
+**Phase:** released — `v0.1.0` (2026-12-13). All eight blocks were built on 2026-12-12 between 11:00 and 12:42 EAT,
+then reviewed and fixed on 2026-12-13.
 
 **In progress now:**
 
-1. The release: the release commit, PR, tag and going public — [Section 9](#9-direction).
+1. Submission: the repository made public and the link sent by email — [Section 9](#9-direction).
 
-**Blocked by:** nothing. [Q-0001](docs/questions/0001-how-are-conflicts-counted.md) is asked by email; a default is in
-place ([D-0003](docs/decisions/0003-data-cleaning-and-duplicate-rules.md)).
+**Blocked by:** nothing. [Q-0001](docs/questions/0001-how-are-conflicts-counted.md) had no answer by submission; the
+default in [D-0003](docs/decisions/0003-data-cleaning-and-duplicate-rules.md) stands.
 
 **Hard deadline:** Sunday 2026-12-13 12:37 EAT (submission: a public GitHub link by email reply).
 
@@ -212,7 +212,7 @@ place ([D-0003](docs/decisions/0003-data-cleaning-and-duplicate-rules.md)).
 
 **Maintainability — the Solo-Maintainer Constraint:**
 
-- Small modules (under ~200 lines), one rule per function, no framework magic I cannot explain in the interview.
+- Small modules (all under 300 lines, most under 200), one rule per function, no framework magic I cannot explain in the interview.
 
 ---
 
@@ -329,7 +329,7 @@ them together.
 
 | ID | Problem (one line) | Severity | First noticed | Status |
 | --- | --- | --- | --- | --- |
-| none yet | | | | |
+| none open | | | | |
 
 **Severity scale:** 🔴 Blocking (prevents correct operation) | 🟡 Significant (creates meaningful friction or risk) | 🟢 Minor (annoying but manageable)
 
@@ -337,18 +337,24 @@ them together.
 
 ## 9. Direction
 
-**Last updated:** 2026-12-12
+**Last updated:** 2026-12-13
 
 **Milestones:**
 
 1. Inception commit `v0.0.0` on `master` — 2026-12-12 11:00 EAT.
-2. Release `v0.1.0` tagged and the repository made public — 2026-12-13, after the "How I worked" note.
+2. Release `v0.1.0` on `master`, tagged, and the repository made public — 2026-12-13.
 3. Link sent by email reply — before 2026-12-13 12:37 EAT.
+
+### Releases
+
+| Version | Date | What it ships |
+| --- | --- | --- |
+| `v0.1.0` | 2026-12-13 | The whole assessment: cleaning and validation of the payroll CSV, duplicates and conflicts, exact PAYE from `config/tax_rules.toml`, SQLite storage with safe re-runs, the HTTP API, filing with the gateway (content-hash keys, safe retries, stored receipts), the CLI, a data-quality report, the saved sample run, Docker compose and a runbook; 275 tests, 100% coverage |
 
 ### Now (next 1–3 steps)
 
-1. The release commit `v0.1.0 - chore(release)`, the release PR `v0.1.x` → `master` (merge commit), the tag `v0.1.0`.
-2. The repository made public, and the link sent by email reply.
+1. The repository made public, and the link sent by email reply.
+2. Interview preparation: walk through the code from the CSV up, and rehearse small live changes.
 
 ### Next (steps 3–10)
 
@@ -368,7 +374,8 @@ Each block was one work branch off `v0.1.x`, merged by PR with a merge commit (D
 | 5 API | 14:15–15:00 | 11:57 | #5 |
 | 6 Gateway submission (prover: not proven → fixed) | 15:00–16:00 | 12:22 | #6 |
 | 7 CLI, report, saved sample run | 16:00–16:30 | 12:33 | #7 |
-| 8 Docker, runbook, README, docs sync, release | 16:30–17:00 | in progress | — |
+| 8 Docker, runbook, README, docs sync | 16:30–17:00 | 12:42 | #8 |
+| Review fixes, "How I worked" note (2026-12-13) | — | 02:37 | #9 |
 
 2026-12-13, release review: a clean-clone run of every README command (CLI, API, re-run, Docker) passed and found
 six small issues; five were fixed in `v0.1.0-dev.9 - fix(output)`, and the sixth (compose builds the image twice)

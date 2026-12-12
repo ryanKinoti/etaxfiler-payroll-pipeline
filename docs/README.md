@@ -7,16 +7,16 @@
 **What it is**
 
 - A backend that turns a messy payroll file into clean, taxed records, and files them with a tax gateway.
-- Built as the Etaxfiler internship assessment (Track B), in one 6-hour session.
+- Built as the Etaxfiler internship assessment (Track B), inside its 6–8 hour time box (README, "How I worked").
 
 **Where it stands**
 
 ```text
- plan ──▶ scaffold ──▶ tax ──▶ cleaning ──▶ pipeline ──▶ API ──▶ gateway ──▶ CLI/report ──▶ release
-  ✔          ✔          ✔         ✔            ✔          ✔        ✔            ✔             …
+ plan ──▶ scaffold ──▶ tax ──▶ cleaning ──▶ pipeline ──▶ API ──▶ gateway ──▶ CLI/report ──▶ review ──▶ release
+  ✔          ✔          ✔         ✔            ✔          ✔        ✔            ✔            ✔         v0.1.0
 ```
 
-**Next:** the release (`v0.1.0`), and the repository goes public.
+**Next:** the repository goes public, and the link goes to Etaxfiler.
 
 **Blocked:** nothing. My one question to Etaxfiler had no answer by submission; the default stands
 ([Q-0001](questions/0001-how-are-conflicts-counted.md)).
