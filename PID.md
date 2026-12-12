@@ -10,10 +10,10 @@ annexes: []
 status: active
 confidentiality: public # private on GitHub while it is built, public at submission (D-0005)
 repository: https://github.com/ryanKinoti/etaxfiler-payroll-pipeline
-document_version: 0.1.0
+document_version: 0.1.1
 created: 2026-12-12
 last_updated: 2026-12-12
-project_version: v0.0.0
+project_version: v0.1.0-dev.1
 ---
 
 # PID — Etaxfiler payroll pipeline (assessment, Track B)
@@ -220,7 +220,7 @@ place ([D-0003](docs/decisions/0003-data-cleaning-and-duplicate-rules.md)).
 | Layer | Technology (version) | Why | Confidence | Alternatives considered | Decision |
 | --- | --- | --- | --- | --- | --- |
 | Language | Python 3.13 | the brief allows Python or Node.js; `Decimal` is exact money maths in the standard library | high | Node.js (TypeScript) | [D-0001](docs/decisions/0001-use-python-fastapi-and-sqlite.md) |
-| API | FastAPI 0.167 + uvicorn 0.56 | typed responses and a free `/docs` page reviewers can try | high | Flask, Django | [D-0001](docs/decisions/0001-use-python-fastapi-and-sqlite.md) |
+| API | FastAPI 0.168 + uvicorn 0.56 | typed responses and a free `/docs` page reviewers can try | high | Flask, Django | [D-0001](docs/decisions/0001-use-python-fastapi-and-sqlite.md) |
 | Database | SQLite via the built-in `sqlite3` | zero setup for reviewers; a unique key makes re-runs safe | high | PostgreSQL, SQLAlchemy | [D-0001](docs/decisions/0001-use-python-fastapi-and-sqlite.md) |
 | HTTP client | httpx 0.29 | timeouts, and `MockTransport` to fake the gateway in tests | high | requests, urllib | [D-0001](docs/decisions/0001-use-python-fastapi-and-sqlite.md) |
 | CLI | Typer 0.29 + Rich 15 | readable commands and tables in a few lines | medium | argparse, click | [D-0001](docs/decisions/0001-use-python-fastapi-and-sqlite.md) |
@@ -228,7 +228,7 @@ place ([D-0003](docs/decisions/0003-data-cleaning-and-duplicate-rules.md)).
 | Packaging | uv | one command installs Python and the locked dependencies | high | pip + venv, Poetry | [D-0001](docs/decisions/0001-use-python-fastapi-and-sqlite.md) |
 | Delivery | Docker compose + runbook | "clone and run" and "run on a server" from one setup | high | a live cloud deploy | [D-0007](docs/decisions/0007-deliver-with-docker-compose-and-a-runbook.md) |
 
-Versions are the latest on PyPI, checked 2026-12-11; `uv.lock` pins the exact ones.
+Versions are the latest on PyPI, checked 2026-12-11 (FastAPI 0.168.0 on 2026-12-12); `uv.lock` pins the exact ones.
 
 **Why This Stack Was Chosen:**
 
@@ -260,7 +260,8 @@ API (FastAPI) and CLI (Typer) are two doors onto the same pipeline and submitter
 **Environments, Deployment and Secrets:**
 
 - Local only, plus Docker compose for a server ([D-0007](docs/decisions/0007-deliver-with-docker-compose-and-a-runbook.md)).
-- No secrets exist; settings come from environment variables listed in `.env.example` (added at scaffold).
+- No secrets exist; settings come from environment variables listed in [.env.example](.env.example),
+  read by `settings.py`.
 - API on port 8000 (`API_PORT` overrides it); the mock gateway's port 8099 is fixed by the provided file.
 
 **Known Limitations:**
@@ -277,7 +278,7 @@ API (FastAPI) and CLI (Typer) are two doors onto the same pipeline and submitter
 **Testing Strategy:**
 
 - pytest, one command. Critical core: the tax calculation, the cleaning and validation rules, dedupe and re-run
-  safety, and the retry/idempotency logic. Coverage floor 80%. `docs/testing/` is written at scaffold time.
+  safety, and the retry/idempotency logic. Coverage floor 80%. Details: [docs/testing/README.md](docs/testing/README.md).
 
 **Error Handling and Logging Conventions:**
 

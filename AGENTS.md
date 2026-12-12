@@ -2,7 +2,7 @@
 
 <!--
   The project's rulebook for every agent. Rules here; reasons in the PID. About 120 lines, under 8 KB.
-  Last synced with the PID: 2026-12-12 (PID document_version 0.1.0).
+  Last synced with the PID: 2026-12-12 (PID document_version 0.1.1).
 -->
 
 ## Project identity
@@ -38,7 +38,7 @@ exceptions through an API and files the results with a mock gateway. **Status:**
 | Layer | Technology and version | Decision |
 | --- | --- | --- |
 | Language | Python 3.13, `Decimal` for all money | D-0001, D-0002 |
-| API | FastAPI 0.167 + uvicorn 0.56 (+ python-multipart for uploads) | D-0001 |
+| API | FastAPI 0.168 + uvicorn 0.56 (+ python-multipart for uploads) | D-0001 |
 | Database | SQLite through the built-in `sqlite3`, plain SQL | D-0001 |
 | Gateway client | httpx 0.29 (`MockTransport` in tests) | D-0001, D-0004 |
 | CLI | Typer 0.29 + Rich 15 | D-0001 |
@@ -46,7 +46,7 @@ exceptions through an API and files the results with a mock gateway. **Status:**
 
 ## Commands
 
-The scaffold block (PID Section 9, step 1) creates these; until it lands they do not run yet.
+`serve`, `run` and compose work once their block lands (PID Section 9).
 
 | Task | Command |
 | --- | --- |

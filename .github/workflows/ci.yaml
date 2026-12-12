@@ -1,0 +1,45 @@
+# One job, four checks: format, lint, types, tests with coverage (D-0005: a plain CI, not the full handbook standard).
+# Work branches are tested through their pull request only; the release line and master on push.
+name: CI
+
+on:
+  push:
+    branches: [master, "v*.*.x"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: latest-known
+          require-checksums: true
+
+      - name: Install the project (Python from .python-version, locked dependencies)
+        run: uv sync --locked
+
+      - name: Format
+        run: uv run ruff format --check .
+
+      - name: Lint
+        run: uv run ruff check .
+
+      - name: Types
+        run: uv run mypy
+
+      - name: Tests and coverage (floor 80%)
+        run: uv run pytest --cov=payroll_pipeline --cov-report=term-missing
