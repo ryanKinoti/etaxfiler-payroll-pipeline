@@ -2,7 +2,7 @@
 
 <!--
   The project's rulebook for every agent. Rules here; reasons in the PID. About 120 lines, under 8 KB.
-  Last synced with the PID: 2026-12-12 (PID document_version 0.1.6).
+  Last synced with the PID: 2026-12-12 (PID document_version 0.1.7).
 -->
 
 ## Project identity
@@ -53,7 +53,8 @@ exceptions through an API and files the results with a mock gateway. **Status:**
 | Install | `uv sync` |
 | Run the mock gateway | `uv run python tools/mock_gateway.py` (127.0.0.1:8099, fixed); elsewhere: `uv run python tools/serve_mock_gateway.py --host 0.0.0.0 --port 8099` |
 | Run the API | `uv run payroll serve` (port 8000; `API_PORT` overrides); docs at `/docs` |
-| Run the pipeline | `uv run payroll run data/payroll_sample.csv` · file it: `POST /runs/{id}/submit` |
+| Run the pipeline | `uv run payroll run data/payroll_sample.csv --submit` (then `payroll runs`, `exceptions 1`, `report 1`) |
+| Save a run's output | `uv run payroll export 1 --to output/sample-run` |
 | Lint | `uv run ruff check .` |
 | Format check | `uv run ruff format --check .` |
 | Type check | `uv run mypy` |
@@ -98,6 +99,7 @@ Branches: stable master · line v0.1.x · work v0.1.x--<type>/<what> · merged b
 - `tools/mock_gateway.py` and `data/payroll_sample.csv` are the provided files: never edit them. (D-0005)
 - Application logs carry the run id and counts — never a salary or a full KRA PIN; a test guards it. (PID Section 3)
 - The uvicorn access log masks PINs in request paths; keep `protect_access_log()` in `create_app`. (P-0002)
+- Everything the CLI prints and the report is plain ASCII: a Windows console (cp1252) cannot print arrows or dashes.
 
 ## Boundaries
 

@@ -1,14 +1,14 @@
 ---
-updated: 2026-12-12 12:21
+updated: 2026-12-12 12:32
 by: Claude Code (Opus 5.5)
 session: 2026-12-12-claude-build
 ---
 
 # NOW — Etaxfiler payroll pipeline
 
-**Branch:** `v0.1.x--feat/gateway-submission` · **Last commit:** `v0.1.0-dev.6 - feat(gateway)` (the commit this file is saved in)
+**Branch:** `v0.1.x--feat/cli-report` · **Last commit:** `v0.1.0-dev.7 - feat(cli)` (the commit this file is saved in)
 **Uncommitted:** nothing
-**Docs synced through:** `v0.1.0-dev.6 - feat(gateway)` (2026-12-12) · **last full:** none
+**Docs synced through:** `v0.1.0-dev.7 - feat(cli)` (2026-12-12) · **last full:** none
 
 ## Objective
 
@@ -17,8 +17,8 @@ Build the assessment in one session, 2026-12-12 11:00–17:00 EAT, block by bloc
 
 ## In flight
 
-Block 6 (gateway submission) is committed: `gateway/client.py` (same-key retries), `gateway/submitter.py` (content-hash
-keys; failed batches resent whole), submit endpoints, `tools/serve_mock_gateway.py`. Blocks 1–5 are merged (PRs #1–#5).
+Block 7 (CLI and report) is committed: `cli.py` commands, `report.py`, `GET /runs/{id}/report`, and the saved run in
+`output/sample-run/`. Blocks 1–6 are merged (PRs #1–#6).
 
 ## Open threads
 
@@ -26,7 +26,7 @@ keys; failed batches resent whole), submit endpoints, `tools/serve_mock_gateway.
 - D-0003 note — a conflict held in one run is not remembered by later runs: Ryan to confirm.
 - `httpx2` for Starlette's test client: not added (Ryan did not choose); one deprecation warning remains.
 - README "known limitations": one submit can take ~170 s in a single request; Retry-After dates are ignored; the mock
-  gateway forgets keys on restart (D-0004 note).
+  gateway forgets keys on restart (D-0004 note); no authentication.
 - D-0001 … D-0007 — proposed, approved in chat; waiting for Ryan's formal review.
 - Handbook proposals (not made here): the `interviews\` folder area; port 8000 in the port register.
 
@@ -37,5 +37,6 @@ keys; failed batches resent whole), submit endpoints, `tools/serve_mock_gateway.
 
 ## Next step
 
-Merge the gateway PR into `v0.1.x` (Ryan's yes), then branch `v0.1.x--feat/cli-report` for PID Section 9, step 7
-(CLI `run`, `submit`, `runs`, `exceptions`, `employee`; Markdown report; saved sample run in `output/sample-run/`).
+Merge the CLI PR into `v0.1.x` (Ryan's yes), then branch `v0.1.x--chore/delivery` for PID Section 9, step 8: Dockerfile,
+compose (API + gateway via `tools/serve_mock_gateway.py`), `infra/00-deployment-runbook.md`, the full README with
+"How I worked" (Ryan's words), full docs-sync, release PR and tag `v0.1.0`, repository made public.

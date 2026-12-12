@@ -1,0 +1,54 @@
+[
+  {
+    "kind": "fix",
+    "line_number": 5,
+    "field": "period",
+    "before": "Aug 2026",
+    "after": "2026-08",
+    "rule": "rewrite the period as YYYY-MM"
+  },
+  {
+    "kind": "fix",
+    "line_number": 6,
+    "field": "gross_salary",
+    "before": "KES 62,000",
+    "after": "62000",
+    "rule": "drop the currency prefix and thousands commas"
+  },
+  {
+    "kind": "fix",
+    "line_number": 9,
+    "field": "kra_pin",
+    "before": "a881836553q",
+    "after": "A881836553Q",
+    "rule": "trim spaces and uppercase the PIN"
+  },
+  {
+    "kind": "fix",
+    "line_number": 12,
+    "field": "kra_pin",
+    "before": " P625763863X ",
+    "after": "P625763863X",
+    "rule": "trim spaces and uppercase the PIN"
+  },
+  {
+    "kind": "fix",
+    "line_number": 18,
+    "field": "period",
+    "before": "09/2026",
+    "after": "2026-09",
+    "rule": "rewrite the period as YYYY-MM"
+  },
+  {
+    "kind": "duplicate",
+    "line_number": 62,
+    "first_line": 22,
+    "differences": []
+  },
+  {
+    "kind": "duplicate",
+    "line_number": 63,
+    "first_line": 35,
+    "differences": []
+  }
+]

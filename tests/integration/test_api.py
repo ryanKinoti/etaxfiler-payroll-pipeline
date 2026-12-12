@@ -261,3 +261,14 @@ def test_the_real_gateway_dependency_points_at_the_configured_url(client: TestCl
 	with pytest.raises(StopIteration):
 		next(dependency)
 	assert gateway_client.http.is_closed
+
+
+def test_the_report_endpoint_returns_markdown(client: TestClient) -> None:
+	run_id = _upload(client).json()["id"]
+
+	response = client.get(f"/runs/{run_id}/report")
+
+	assert response.status_code == 200
+	assert response.headers["content-type"].startswith("text/markdown")
+	assert response.text.startswith(f"# Data-quality report - run {run_id}")
+	_error(client.get("/runs/99/report"), 404, "run_not_found")
