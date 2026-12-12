@@ -496,7 +496,7 @@ wheels = [
 
 [[package]]
 name = "payroll-pipeline"
-version = "0.1.0.dev3"
+version = "0.1.0.dev4"
 source = { editable = "." }
 dependencies = [
     { name = "fastapi" },

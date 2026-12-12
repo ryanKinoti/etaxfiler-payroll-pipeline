@@ -2,7 +2,7 @@
 
 <!--
   The project's rulebook for every agent. Rules here; reasons in the PID. About 120 lines, under 8 KB.
-  Last synced with the PID: 2026-12-12 (PID document_version 0.1.3).
+  Last synced with the PID: 2026-12-12 (PID document_version 0.1.4).
 -->
 
 ## Project identity
@@ -81,7 +81,8 @@ Branches: stable master · line v0.1.x · work v0.1.x--<type>/<what> · merged b
 
 - Order is read → clean → validate → dedupe; a rejected row is never a duplicate or a conflict. (D-0003)
 - Each cleaning fix and each validation rule is one small named function with its own test. (D-0003)
-- Never guess a value: an ambiguous row is rejected or held as a conflict, with its line number and every reason. (D-0003)
+- Never guess a value: an ambiguous row is rejected or held as a conflict, with its line number and every reason.
+  (D-0003)
 - Line numbers are physical file lines, header = line 1. (D-0003)
 - Counts always reconcile: read = loaded + rejected + duplicates + conflict rows. (D-0003)
 
@@ -95,7 +96,7 @@ Branches: stable master · line v0.1.x · work v0.1.x--<type>/<what> · merged b
 
 - The API and the CLI only parse input, call the pipeline or submitter, and format output. (D-0001)
 - `tools/mock_gateway.py` and `data/payroll_sample.csv` are the provided files: never edit them. (D-0005)
-- Logs carry the run id, line number and rule — never a salary or a full KRA PIN. (PID Section 3)
+- Application logs carry the run id and counts — never a salary or a full KRA PIN; a test guards it. (PID Section 3)
 
 ## Boundaries
 

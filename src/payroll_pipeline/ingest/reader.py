@@ -75,14 +75,22 @@ def read_rows(text: str) -> Iterator[RawRow]:
 		yield RawRow(line_number=start_line, fields=dict(zip(names, padded, strict=False)), shape_problem=shape_problem)
 
 
+def decode(data: bytes) -> str:
+	"""Turn the file's bytes into text: UTF-8, with or without a byte-order mark.
+
+	Raises:
+		FileFormatError: The bytes are not UTF-8 text.
+	"""
+	try:
+		return data.decode("utf-8-sig")
+	except UnicodeDecodeError as error:
+		raise FileFormatError(f"the file is not UTF-8 text: {error.reason}") from error
+
+
 def read_file(path: Path) -> list[RawRow]:
-	"""Read a payroll CSV from disk (UTF-8, with or without a byte-order mark).
+	"""Read a payroll CSV from disk.
 
 	Raises:
 		FileFormatError: The file cannot be decoded as UTF-8, is empty, or has the wrong header.
 	"""
-	try:
-		text = path.read_text(encoding="utf-8-sig")
-	except UnicodeDecodeError as error:
-		raise FileFormatError(f"the file is not UTF-8 text: {error.reason}") from error
-	return list(read_rows(text))
+	return list(read_rows(decode(path.read_bytes())))
