@@ -13,15 +13,16 @@
 
 ```text
  plan ──▶ scaffold ──▶ tax ──▶ cleaning ──▶ pipeline ──▶ API ──▶ gateway ──▶ CLI/report ──▶ release
-  ✔          ✔          ✔         ✔            ✔          ✔        ✔            ✔             ·
+  ✔          ✔          ✔         ✔            ✔          ✔        ✔            ✔             …
 ```
 
-**Next:** Docker compose and a server runbook, the full README, and the release.
+**Next:** Ryan writes the "How I worked" note; then the release, and the repository goes public.
 
 **Blocked:** nothing. One question to Etaxfiler is open, with a default in place
 ([Q-0001](questions/0001-how-are-conflicts-counted.md)).
 
-**Waits for Ryan:** the formal review of the proposed decisions ([decisions](decisions/README.md)).
+**Waits for Ryan:** the "How I worked" note in the README, and the formal review of the proposed decisions
+([decisions](decisions/README.md)).
 
 The precise state for agents: [scratchpad/NOW.md](scratchpad/NOW.md).
 

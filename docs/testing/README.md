@@ -26,8 +26,11 @@ prover pass (D-0005).
 ## How tests are written here
 
 - `tests/unit/` — one file per module, no network, no files outside a temporary folder.
-- `tests/integration/` — the pipeline end to end on the sample file, the API through FastAPI's test client, and the
-  real mock gateway (marked `integration`; skipped when port 8099 is busy).
+- `tests/integration/` — the pipeline end to end on the sample file, the API and the CLI, and the real provided
+  gateway (marked `integration`), started on a free port through `tools/serve_mock_gateway.py` so it never clashes
+  with a copy already running.
+- `tests/fakes.py` — a fake gateway with the real one's idempotency store, which can be told to be down, to lose its
+  answers after filing, or to reject a PIN.
 - `tests/fixtures/` — tiny CSVs, one per edge case.
 - Every test is proven: it fails when the rule it guards is broken on purpose, then passes once restored.
 

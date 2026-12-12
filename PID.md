@@ -10,10 +10,10 @@ annexes: []
 status: active
 confidentiality: public # private on GitHub while it is built, public at submission (D-0005)
 repository: https://github.com/ryanKinoti/etaxfiler-payroll-pipeline
-document_version: 0.1.7
+document_version: 0.1.8
 created: 2026-12-12
 last_updated: 2026-12-12
-project_version: v0.1.0-dev.7
+project_version: v0.1.0-dev.8
 ---
 
 # PID — Etaxfiler payroll pipeline (assessment, Track B)
@@ -33,11 +33,12 @@ with a mock tax-authority gateway — Ryan's answer to the Etaxfiler internship 
 **Why it exists:** to show, in 6 focused hours, correct data handling, exact tax maths and safe integration that Ryan
 can explain and change live in a 45-minute interview.
 
-**Phase:** building — inception on 2026-12-12 11:00 EAT; the build runs 11:00–17:00 EAT the same day.
+**Phase:** release — all eight blocks were built on 2026-12-12 between 11:00 and 12:38 EAT; the release waits
+on the README's "How I worked" note, which Ryan writes.
 
 **In progress now:**
 
-1. The build plan, block by block — [Section 9](#9-direction).
+1. The release: Ryan's "How I worked" note, then the release commit, PR, tag and going public — [Section 9](#9-direction).
 
 **Blocked by:** nothing. [Q-0001](docs/questions/0001-how-are-conflicts-counted.md) is asked by email; a default is in
 place ([D-0003](docs/decisions/0003-data-cleaning-and-duplicate-rules.md)).
@@ -271,10 +272,14 @@ API (FastAPI) and CLI (Typer) are two doors onto the same pipeline and submitter
 
 **Known Limitations:**
 
+- No authentication: anyone who can reach the API can use it (the runbook puts it behind HTTPS and a login).
 - The mock gateway keeps its idempotency store in memory: restart it and old keys are forgotten. Our own submission
-  records are the real guard against filing twice.
-- The mock gateway binds to 127.0.0.1 only, which a separate Docker container cannot reach; compose works around it
-  without editing the file.
+  records stop a resend of anything accepted; a batch whose answer was lost just before a restart could be filed
+  again (D-0004 note).
+- Filing runs inside the request: one submit can take about 170 s at worst. A background queue would be better.
+- A `Retry-After` given as a date is ignored; SQLite has one writer at a time.
+- The mock gateway binds to 127.0.0.1 only, which a separate Docker container cannot reach: compose runs it through
+  `tools/serve_mock_gateway.py` on 0.0.0.0, with the provided file unchanged.
 
 ---
 
@@ -336,32 +341,39 @@ All seven were approved by Ryan in chat (2026-12-11 and 2026-12-12) and await hi
 **Milestones:**
 
 1. Inception commit `v0.0.0` on `master` — 2026-12-12 11:00 EAT.
-2. Release `v0.1.0` tagged and the repository made public — 2026-12-12 17:00 EAT.
+2. Release `v0.1.0` tagged and the repository made public — 2026-12-12, after the "How I worked" note.
 3. Link sent by email reply — before 2026-12-13 12:37 EAT.
 
 ### Now (next 1–3 steps)
 
-Each block is one work branch off `v0.1.x`, merged by PR with a merge commit (D-0005). Times are EAT on 2026-12-12.
-
-1. 11:00–11:30 — Scaffold: uv project, ruff (tabs), mypy, pytest, CI, `.run/`, `.env.example`, the provided files,
-   `docs/testing/` and `docs/ci-cd/`. Branch `v0.1.x--chore/scaffold`.
-2. 11:30–12:15 — Tax rules and calculator, with the 4 examples and the band boundaries. Branch
-   `v0.1.x--feat/tax-calculator`. Prover pass.
-3. 12:15–13:15 — Cleaning and validation. Branch `v0.1.x--feat/cleaning-validation`.
+1. Ryan writes the README's "How I worked" note in his own words.
+2. The release commit `v0.1.0 - chore(release)`, the release PR `v0.1.x` → `master` (merge commit), the tag `v0.1.0`.
+3. The repository made public, and the link sent by email reply.
 
 ### Next (steps 4–10)
 
-4. 13:15–14:15 — Dedupe, SQLite storage, pipeline, the run-twice test. Branch `v0.1.x--feat/pipeline-storage`.
-   Prover pass.
-5. 14:15–15:00 — API. Branch `v0.1.x--feat/api`.
-6. 15:00–16:00 — Gateway client and submitter. Branch `v0.1.x--feat/gateway-submission`. Prover pass.
-7. 16:00–16:30 — CLI, data-quality report, saved sample run. Branch `v0.1.x--feat/cli-report`.
-8. 16:30–17:00 — Docker compose, runbook, README, full docs-sync, release PR `v0.1.x` → `master`, tag `v0.1.0`,
-   make the repository public.
+4. Ryan's formal review of D-0001 … D-0007 (proposed, approved in chat).
+5. Act on Etaxfiler's answer to Q-0001 when it arrives.
+
+### Build log (planned box → actual, EAT, 2026-12-12)
+
+Each block was one work branch off `v0.1.x`, merged by PR with a merge commit (D-0005).
+
+| Block | Planned | Done | PR |
+| --- | --- | --- | --- |
+| 1 Scaffold | 11:00–11:30 | 11:08 | #1 |
+| 2 Tax calculator (prover: not proven → fixed) | 11:30–12:15 | 11:22 | #2 |
+| 3 Cleaning and validation | 12:15–13:15 | 11:31 | #3 |
+| 4 Dedupe, storage, pipeline (prover: not proven → fixed) | 13:15–14:15 | 11:49 | #4 |
+| 5 API | 14:15–15:00 | 11:57 | #5 |
+| 6 Gateway submission (prover: not proven → fixed) | 15:00–16:00 | 12:22 | #6 |
+| 7 CLI, report, saved sample run | 16:00–16:30 | 12:33 | #7 |
+| 8 Docker, runbook, README, docs sync, release | 16:30–17:00 | in progress | — |
 
 ### Later (horizon)
 
-- A TUI (Textual) to browse runs and exceptions — only if an hour ahead at 16:00.
+- A TUI (Textual) to browse runs and exceptions — not built; the CLI covers the brief's "script that shows runs and
+  exceptions". Ryan to decide.
 - Authentication, PostgreSQL, a submission queue that survives restarts — the README's "with more time" list.
 
 ---
