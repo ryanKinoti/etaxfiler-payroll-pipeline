@@ -10,10 +10,10 @@ annexes: []
 status: active
 confidentiality: public # private on GitHub while it is built, public at submission (D-0005)
 repository: https://github.com/ryanKinoti/etaxfiler-payroll-pipeline
-document_version: 0.1.4
+document_version: 0.1.5
 created: 2026-12-12
 last_updated: 2026-12-12
-project_version: v0.1.0-dev.4
+project_version: v0.1.0-dev.5
 ---
 
 # PID — Etaxfiler payroll pipeline (assessment, Track B)

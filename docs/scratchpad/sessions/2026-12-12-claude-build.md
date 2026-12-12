@@ -3,8 +3,8 @@ id: 2026-12-12-claude-build
 date: 2026-12-12
 agent: Claude Code (Opus 5.5)
 branch: master
-commits: ["v0.0.0 - docs(inception)", "v0.1.0-dev.1 - chore(scaffold)", "v0.1.0-dev.2 - feat(tax)", "v0.1.0-dev.3 - feat(ingest)", "v0.1.0-dev.4 - feat(pipeline)"]
-problems: [P-0001]
+commits: ["v0.0.0 - docs(inception)", "v0.1.0-dev.1 - chore(scaffold)", "v0.1.0-dev.2 - feat(tax)", "v0.1.0-dev.3 - feat(ingest)", "v0.1.0-dev.4 - feat(pipeline)", "v0.1.0-dev.5 - feat(api)"]
+problems: [P-0001, P-0002]
 decisions: [D-0001, D-0002, D-0003, D-0004, D-0005, D-0006, D-0007]
 workstream: —
 outcome: in-progress
@@ -63,3 +63,8 @@ commit, and built in about 6 hours from it.
     were logged as duplicates instead of held (D-0003 rule 6); F2, no test guarded log privacy or exact money text.
     Fixed and tested (each break now caught); PID logging wording clarified; held-conflict memory noted in D-0003
     for Ryan. 165 tests, 100% coverage. Prover not re-run. Saved in `v0.1.0-dev.4 - feat(pipeline)`.
+15. 2026-12-12 11:51 EAT — PR #4 merged into `v0.1.x` (CI green); branch `v0.1.x--feat/api`.
+16. 2026-12-12 11:56 EAT — API built (runs, exceptions, log, employee summary, health, one error shape, `payroll serve`,
+    `.run/api`): 193 tests, 100% coverage; nine breaks caught (one only after a wiring test was added). A live run in
+    PyCharm found uvicorn's access log printing full PINs: masked and logged as P-0002. Starlette 1.10 warns that its
+    test client prefers `httpx2`: left for Ryan. Saved in `v0.1.0-dev.5 - feat(api)`.

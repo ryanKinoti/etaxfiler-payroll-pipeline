@@ -2,7 +2,7 @@
 
 <!--
   The project's rulebook for every agent. Rules here; reasons in the PID. About 120 lines, under 8 KB.
-  Last synced with the PID: 2026-12-12 (PID document_version 0.1.4).
+  Last synced with the PID: 2026-12-12 (PID document_version 0.1.5).
 -->
 
 ## Project identity
@@ -52,12 +52,12 @@ exceptions through an API and files the results with a mock gateway. **Status:**
 | --- | --- |
 | Install | `uv sync` |
 | Run the mock gateway | `uv run python tools/mock_gateway.py` (port 8099, fixed) |
-| Run the API | `uv run payroll serve` (port 8000; `API_PORT` overrides) |
+| Run the API | `uv run payroll serve` (port 8000; `API_PORT` overrides); docs at `/docs` |
 | Run the pipeline | `uv run payroll run data/payroll_sample.csv` |
 | Lint | `uv run ruff check .` |
 | Format check | `uv run ruff format --check .` |
 | Type check | `uv run mypy` |
-| Test (all) | `uv run pytest` |
+| Test (all) | `uv run pytest` (in PyCharm: the shared `.run/` configs **tests**, **api**, **mock gateway**) |
 | Test (one file) | `uv run pytest tests/unit/test_tax.py` |
 | Coverage | `uv run pytest --cov=payroll_pipeline --cov-report=term-missing` |
 | Compose | `docker compose up --build` |
@@ -97,6 +97,7 @@ Branches: stable master · line v0.1.x · work v0.1.x--<type>/<what> · merged b
 - The API and the CLI only parse input, call the pipeline or submitter, and format output. (D-0001)
 - `tools/mock_gateway.py` and `data/payroll_sample.csv` are the provided files: never edit them. (D-0005)
 - Application logs carry the run id and counts — never a salary or a full KRA PIN; a test guards it. (PID Section 3)
+- The uvicorn access log masks PINs in request paths; keep `protect_access_log()` in `create_app`. (P-0002)
 
 ## Boundaries
 

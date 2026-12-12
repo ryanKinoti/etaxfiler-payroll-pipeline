@@ -13,10 +13,10 @@
 
 ```text
  plan ──▶ scaffold ──▶ tax ──▶ cleaning ──▶ pipeline ──▶ API ──▶ gateway ──▶ CLI/report ──▶ release
-  ✔          ✔          ✔         ✔            ✔          ·        ·            ·             ·
+  ✔          ✔          ✔         ✔            ✔          ✔        ·            ·             ·
 ```
 
-**Next:** the API: upload a file, read a run's counts and exceptions, and an employee's PAYE by month.
+**Next:** filing with the tax gateway: batches, idempotency keys, safe retries, receipts.
 
 **Blocked:** nothing. One question to Etaxfiler is open, with a default in place
 ([Q-0001](questions/0001-how-are-conflicts-counted.md)).
