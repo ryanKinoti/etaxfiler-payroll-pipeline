@@ -1,6 +1,6 @@
 [project]
 name = "payroll-pipeline"
-version = "0.1.0.dev4"
+version = "0.1.0.dev5"
 description = "Cleans a messy payroll CSV, calculates PAYE, exposes runs through an API and files them with a mock tax gateway."
 requires-python = ">=3.13"
 dependencies = [
