@@ -3,7 +3,7 @@ id: 2026-12-12-claude-build
 date: 2026-12-12
 agent: Claude Code (Opus 5.5)
 branch: master
-commits: ["v0.0.0 - docs(inception)", "v0.1.0-dev.1 - chore(scaffold)"]
+commits: ["v0.0.0 - docs(inception)", "v0.1.0-dev.1 - chore(scaffold)", "v0.1.0-dev.2 - feat(tax)"]
 problems: []
 decisions: [D-0001, D-0002, D-0003, D-0004, D-0005, D-0006, D-0007]
 workstream: —
@@ -44,3 +44,9 @@ commit, and built in about 6 hours from it.
 5. 2026-12-12 11:01 EAT — Ryan pushed `master`; line `v0.1.x` created and pushed; branch `v0.1.x--chore/scaffold`.
 6. 2026-12-12 11:05 EAT — scaffold built and checked (ruff, mypy, 10 tests, 100% coverage; a deliberate break caught),
    saved in `v0.1.0-dev.1 - chore(scaffold)`.
+7. 2026-12-12 11:11 EAT — PR #1 merged into `v0.1.x` with a merge commit (CI green); branch `v0.1.x--feat/tax-calculator`.
+8. 2026-12-12 11:14 EAT — tax rules and calculator built: 52 tests, 99% coverage; five deliberate breaks all caught.
+9. 2026-12-12 11:20 EAT — prover verdict "not proven": the code matched a 32,449-value reference, but the tests did not
+   guard "taxable = gross - rounded deductions", PAYE half-up, `tax_year = true` or a non-table band. Four tests
+   added, each catching its break; docstring fixed. 56 tests, 100% coverage. Prover not re-run.
+   Saved in `v0.1.0-dev.2 - feat(tax)`.

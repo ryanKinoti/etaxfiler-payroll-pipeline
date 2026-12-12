@@ -13,10 +13,10 @@
 
 ```text
  plan ──▶ scaffold ──▶ tax ──▶ cleaning ──▶ pipeline ──▶ API ──▶ gateway ──▶ CLI/report ──▶ release
-  ✔          ✔          ·         ·            ·          ·        ·            ·             ·
+  ✔          ✔          ✔         ·            ·          ·        ·            ·             ·
 ```
 
-**Next:** the tax calculator, with the brief's four examples and every band boundary.
+**Next:** cleaning and validating the payroll rows, each fix logged and each rejection explained.
 
 **Blocked:** nothing. One question to Etaxfiler is open, with a default in place
 ([Q-0001](questions/0001-how-are-conflicts-counted.md)).
