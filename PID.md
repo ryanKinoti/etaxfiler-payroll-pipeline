@@ -10,10 +10,10 @@ annexes: []
 status: active
 confidentiality: public # private on GitHub while it is built, public at submission (D-0005)
 repository: https://github.com/ryanKinoti/etaxfiler-payroll-pipeline
-document_version: 0.1.3
+document_version: 0.1.4
 created: 2026-12-12
 last_updated: 2026-12-12
-project_version: v0.1.0-dev.3
+project_version: v0.1.0-dev.4
 ---
 
 # PID — Etaxfiler payroll pipeline (assessment, Track B)
@@ -182,7 +182,9 @@ place ([D-0003](docs/decisions/0003-data-cleaning-and-duplicate-rules.md)).
 **Data Sensitivity:**
 
 - The sample data is made up (the brief says so). In production, KRA PINs and salaries are personal data under
-  Kenya's Data Protection Act 2019: logs must never print salaries or full PINs — the code follows that rule now.
+  Kenya's Data Protection Act 2019: application logs must never print salaries or full PINs (a test guards it).
+- The run records in the database (`run_exceptions`, `run_log`) do hold PINs and amounts: a reviewer needs them to
+  act. In production they would sit behind authentication, like the records themselves.
 
 **Security and Threat Model:**
 
@@ -252,6 +254,7 @@ API (FastAPI) and CLI (Typer) are two doors onto the same pipeline and submitter
 
 **Project Structure:**
 
+- How one run works: [docs/architecture/0001-pipeline.md](docs/architecture/0001-pipeline.md).
 - `src/payroll_pipeline/` holds the code in layers: `ingest/` (read, clean, validate, dedupe), `storage/`,
   `gateway/`, `api/`, plus `tax.py`, `rules.py`, `pipeline.py`, `report.py` and `cli.py`.
 - `config/tax_rules.toml` holds every rate; `data/` and `tools/` hold the provided file and mock gateway, unchanged.
@@ -259,7 +262,8 @@ API (FastAPI) and CLI (Typer) are two doors onto the same pipeline and submitter
 
 **Environments, Deployment and Secrets:**
 
-- Local only, plus Docker compose for a server ([D-0007](docs/decisions/0007-deliver-with-docker-compose-and-a-runbook.md)).
+- Local only, plus Docker compose for a server
+  ([D-0007](docs/decisions/0007-deliver-with-docker-compose-and-a-runbook.md)).
 - No secrets exist; settings come from environment variables listed in [.env.example](.env.example),
   read by `settings.py`.
 - API on port 8000 (`API_PORT` overrides it); the mock gateway's port 8099 is fixed by the provided file.
@@ -278,13 +282,15 @@ API (FastAPI) and CLI (Typer) are two doors onto the same pipeline and submitter
 **Testing Strategy:**
 
 - pytest, one command. Critical core: the tax calculation, the cleaning and validation rules, dedupe and re-run
-  safety, and the retry/idempotency logic. Coverage floor 80%. Details: [docs/testing/README.md](docs/testing/README.md).
+  safety, and the retry/idempotency logic. Coverage floor 80%.
+  Details: [docs/testing/README.md](docs/testing/README.md).
 
 **Error Handling and Logging Conventions:**
 
 - API errors share one shape: status code, error code, human message.
 - Bad rows are data, not errors: they become exceptions with reasons and never stop a run.
-- Logs carry the run id, line number and rule name — never a salary or a full PIN.
+- Application logs carry the run id and counts — never a salary or a full PIN. The run records in the database
+  hold the row data a reviewer needs.
 
 ---
 

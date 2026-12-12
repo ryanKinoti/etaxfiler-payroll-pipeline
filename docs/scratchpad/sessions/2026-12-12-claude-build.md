@@ -3,7 +3,7 @@ id: 2026-12-12-claude-build
 date: 2026-12-12
 agent: Claude Code (Opus 5.5)
 branch: master
-commits: ["v0.0.0 - docs(inception)", "v0.1.0-dev.1 - chore(scaffold)", "v0.1.0-dev.2 - feat(tax)", "v0.1.0-dev.3 - feat(ingest)"]
+commits: ["v0.0.0 - docs(inception)", "v0.1.0-dev.1 - chore(scaffold)", "v0.1.0-dev.2 - feat(tax)", "v0.1.0-dev.3 - feat(ingest)", "v0.1.0-dev.4 - feat(pipeline)"]
 problems: [P-0001]
 decisions: [D-0001, D-0002, D-0003, D-0004, D-0005, D-0006, D-0007]
 workstream: —
@@ -55,3 +55,11 @@ commit, and built in about 6 hours from it.
     11 rejections and 5 fixes of the hand analysis. Tests caught a real bug ("KSHS" matched as "KSH"); one break
     ("any first PIN letter") was missed until a test was added; all 11 breaks now caught. P-0001 logged (PyCharm
     runner and `--cov`). Saved in `v0.1.0-dev.3 - feat(ingest)`.
+12. 2026-12-12 11:33 EAT — PR #3 merged into `v0.1.x` (CI green); branch `v0.1.x--feat/pipeline-storage`.
+13. 2026-12-12 11:36 EAT — dedupe, SQLite storage and the pipeline built: the sample gives 64 / 47 / 11 / 2 / 4 (2 groups),
+    the second run 0 inserted / 47 unchanged; 162 tests, 100% coverage; eight deliberate breaks all caught; the wheel
+    carries `schema.sql`. Prover pass started in the background.
+14. 2026-12-12 11:45 EAT — prover verdict "not proven": F1, repeats of a row that conflicts with the stored record
+    were logged as duplicates instead of held (D-0003 rule 6); F2, no test guarded log privacy or exact money text.
+    Fixed and tested (each break now caught); PID logging wording clarified; held-conflict memory noted in D-0003
+    for Ryan. 165 tests, 100% coverage. Prover not re-run. Saved in `v0.1.0-dev.4 - feat(pipeline)`.
