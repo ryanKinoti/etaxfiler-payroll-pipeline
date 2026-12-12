@@ -21,7 +21,7 @@ prover pass (D-0005).
 | All tests | `uv run pytest` |
 | One file | `uv run pytest tests/unit/test_settings.py` |
 | With coverage (floor 80%) | `uv run pytest --cov=payroll_pipeline --cov-report=term-missing` |
-| In PyCharm | the shared run configuration **tests** in `.run/` |
+| In PyCharm | the shared run configuration **tests** in `.run/`; for coverage, PyCharm's "Run with Coverage" (P-0001) |
 
 ## How tests are written here
 
