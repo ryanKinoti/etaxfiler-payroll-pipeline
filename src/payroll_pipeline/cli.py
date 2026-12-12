@@ -81,6 +81,14 @@ def existing_run(connection: sqlite3.Connection, run_id: int) -> sqlite3.Row:
 	return run
 
 
+def make_table(*headers: str, title: str | None = None) -> Table:
+	"""A table whose cells wrap onto the next line in a narrow terminal, instead of being cut short."""
+	table = Table(title=title)
+	for header in headers:
+		table.add_column(header, overflow="fold")
+	return table
+
+
 def print_counts(run: sqlite3.Row) -> None:
 	"""The run's counts as a two-column table."""
 	table = Table(title=f"Run {run['id']} - {run['file_name']}", show_header=False)
@@ -161,7 +169,7 @@ def runs() -> None:
 	if not rows:
 		console.print("No runs yet. Start one with `payroll run <file>`.")
 		return
-	table = Table("Run", "File", "Started", "Read", "Loaded", "Rejected", "Duplicates", "Conflicts")
+	table = make_table("Run", "File", "Started", "Read", "Loaded", "Rejected", "Duplicates", "Conflicts")
 	for row in rows:
 		table.add_row(
 			str(row["id"]), row["file_name"], row["started_at"], str(row["rows_read"]), str(row["loaded"]),
@@ -176,7 +184,7 @@ def exceptions(run_id: Annotated[int, typer.Argument(help="The run to show.")]) 
 	with database(load_settings()) as connection:
 		existing_run(connection, run_id)
 		found = repository.list_exceptions(connection, run_id)
-	table = Table("Line", "Kind", "KRA PIN", "Period", "Reasons", title=f"Run {run_id}: {len(found)} exception(s)")
+	table = make_table("Line", "Kind", "KRA PIN", "Period", "Reasons", title=f"Run {run_id}: {len(found)} exception(s)")
 	for item in found:
 		table.add_row(
 			str(item["line_number"]), item["kind"], item["kra_pin"], item["period"], "\n".join(item["reasons"])
@@ -194,7 +202,7 @@ def employee(pin: Annotated[str, typer.Argument(help="The employee's KRA PIN.")]
 		months = repository.employee_summary(connection, kra_pin)
 	if not months:
 		raise fail(f"No stored records for KRA PIN {kra_pin}.")
-	table = Table("Period", "Gross", "NSSF", "SHIF", "Housing levy", "Taxable", "PAYE", title=kra_pin)
+	table = make_table("Period", "Gross", "NSSF", "SHIF", "Housing levy", "Taxable", "PAYE", title=kra_pin)
 	for month in months:
 		table.add_row(
 			month["period"],

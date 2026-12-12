@@ -18,7 +18,7 @@ checkout ─▶ install uv ─▶ uv sync --locked ─▶ ruff format --check �
 
 - Actions are pinned by commit SHA (checkout v7.0.1, setup-uv v10.4.2, checked 2026-12-12).
 - `uv sync --locked` fails if `uv.lock` is out of date, so CI uses exactly the locked versions.
-- It is a plain workflow, not the handbook's full CI standard (D-0005).
+- It is a plain workflow, lighter than the CI standard I use on my own projects (D-0005).
 
 ## CD
 

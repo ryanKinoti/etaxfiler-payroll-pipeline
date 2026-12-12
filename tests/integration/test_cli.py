@@ -94,6 +94,20 @@ def test_employee_shows_paye_by_month_and_the_total(runner: CliRunner) -> None:
 	assert "Total PAYE: 31007.20" in output
 
 
+@pytest.mark.parametrize("args", [["runs"], ["exceptions", "1"], ["employee", "P126478448V"]])
+def test_a_narrow_terminal_wraps_tables_and_hides_nothing(
+	runner: CliRunner, monkeypatch: pytest.MonkeyPatch, args: list[str]
+) -> None:
+	# An 80-column terminal is too narrow for these tables. A cell that does not fit must wrap onto the next line,
+	# never be cut short with Rich's ellipsis character: that hides data.
+	_ok(runner, "run", str(SAMPLE))
+	monkeypatch.setenv("COLUMNS", "80")
+
+	output = _ok(runner, *args)
+
+	assert "…" not in output, [line for line in output.splitlines() if "…" in line]
+
+
 def test_report_prints_or_saves_the_markdown(runner: CliRunner, tmp_path: Path) -> None:
 	_ok(runner, "run", str(SAMPLE))
 

@@ -27,9 +27,9 @@ CSV ─read─▶ rows (+file line) ─clean─▶ ─validate─┬─▶ REJEC
 
 ## Results on the sample file
 
-| Rows read | Loaded | Rejected | Duplicates dropped | Conflicts |
-| --- | --- | --- | --- | --- |
-| 64 | 47 | 11 | 2 | 4 rows in 2 groups |
+| Rows read | Loaded | Rejected | Duplicates dropped | Conflicts          |
+| --------- | ------ | -------- | ------------------ | ------------------ |
+| 64        | 47     | 11       | 2                  | 4 rows in 2 groups |
 
 Every row is accounted for: 64 = 47 + 11 + 2 + 4. The saved output of one full run (counts, every exception with its
 line and reason, the cleaning log, the gateway receipts and a report) is in [output/sample-run/](output/sample-run/README.md).
@@ -72,17 +72,17 @@ uv run payroll --help
 uv run payroll serve          # http://127.0.0.1:8000 — interactive docs at http://127.0.0.1:8000/docs
 ```
 
-| Method and path | What it does |
-| --- | --- |
-| `POST /runs` (multipart `file`) | Upload a CSV and run the pipeline; returns the run and its counts (201) |
-| `GET /runs` · `GET /runs/{id}` | Runs and their counts: rows read, loaded, rejected, duplicates dropped, conflicts |
-| `GET /runs/{id}/exceptions` | Every rejected or conflicting row, with its file line and reasons |
-| `GET /runs/{id}/log` | The cleaning fixes and the dropped duplicates |
-| `GET /runs/{id}/report` | The data-quality report as Markdown |
-| `POST /runs/{id}/submit` | File the run's records not yet accepted with the gateway |
-| `GET /runs/{id}/submissions` | Every batch sent: key, attempts, receipt, rejected records |
-| `GET /employees/{pin}/summary` | PAYE by month for one employee, and the total |
-| `GET /health` | Liveness |
+| Method and path                 | What it does                                                                      |
+| ------------------------------- | --------------------------------------------------------------------------------- |
+| `POST /runs` (multipart `file`) | Upload a CSV and run the pipeline; returns the run and its counts (201)           |
+| `GET /runs` · `GET /runs/{id}`  | Runs and their counts: rows read, loaded, rejected, duplicates dropped, conflicts |
+| `GET /runs/{id}/exceptions`     | Every rejected or conflicting row, with its file line and reasons                 |
+| `GET /runs/{id}/log`            | The cleaning fixes and the dropped duplicates                                     |
+| `GET /runs/{id}/report`         | The data-quality report as Markdown                                               |
+| `POST /runs/{id}/submit`        | File the run's records not yet accepted with the gateway                          |
+| `GET /runs/{id}/submissions`    | Every batch sent: key, attempts, receipt, rejected records                        |
+| `GET /employees/{pin}/summary`  | PAYE by month for one employee, and the total                                     |
+| `GET /health`                   | Liveness                                                                          |
 
 Errors always have one shape: `{"status": 404, "code": "run_not_found", "message": "No run with id 9."}`.
 Money is always a string (`"15503.60"`), never a JSON number.
@@ -106,7 +106,7 @@ uv run pytest --cov=payroll_pipeline --cov-report=term-missing  # with coverage 
 uv run ruff check . && uv run ruff format --check . && uv run mypy   # lint, format, types
 ```
 
-- **268 tests**, one command, about 7 seconds. CI runs all of them on every pull request and on every push to
+- **275 tests**, one command, about 10 seconds. CI runs all of them on every pull request and on every push to
   `master` or a release line.
 - **Tax**: the brief's four examples in every column, every band boundary and one cent either side, the caps, the
   floors and half-up rounding.
@@ -121,15 +121,15 @@ uv run ruff check . && uv run ruff format --check . && uv run mypy   # lint, for
 
 Each decision has a short record with the options considered: [docs/decisions/](docs/decisions/README.md).
 
-| # | Decision | Why |
-| --- | --- | --- |
-| [D-0001](docs/decisions/0001-use-python-fastapi-and-sqlite.md) | Python 3.13, FastAPI, SQLite through the built-in `sqlite3`, httpx, Typer, uv | `Decimal` for exact money, plain SQL with nothing hidden, one command to install |
-| [D-0002](docs/decisions/0002-keep-tax-rules-in-toml-and-round-each-deduction.md) | Every rate in [config/tax_rules.toml](config/tax_rules.toml), written as strings | a rate changes without touching code; TOML numbers would load as floats |
-| [D-0003](docs/decisions/0003-data-cleaning-and-duplicate-rules.md) | Fix only what is unambiguous; reject or hold everything else; never overwrite a stored salary | "do not guess"; every row accounted for |
+| #                                                                                  | Decision                                                                                                   | Why                                                                                        |
+| ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| [D-0001](docs/decisions/0001-use-python-fastapi-and-sqlite.md)                     | Python 3.13, FastAPI, SQLite through the built-in `sqlite3`, httpx, Typer, uv                              | `Decimal` for exact money, plain SQL with nothing hidden, one command to install           |
+| [D-0002](docs/decisions/0002-keep-tax-rules-in-toml-and-round-each-deduction.md)   | Every rate in [config/tax_rules.toml](config/tax_rules.toml), written as strings                           | a rate changes without touching code; TOML numbers would load as floats                    |
+| [D-0003](docs/decisions/0003-data-cleaning-and-duplicate-rules.md)                 | Fix only what is unambiguous; reject or hold everything else; never overwrite a stored salary              | "do not guess"; every row accounted for                                                    |
 | [D-0004](docs/decisions/0004-submit-with-content-hash-keys-and-bounded-retries.md) | Idempotency key = sha256 of the batch's records; retry only 503/429/timeouts, same key, at most 5 attempts | the same records always carry the same key, so a resend is a replay, never a second filing |
-| [D-0005](docs/decisions/0005-run-this-assessment-on-a-lite-process.md) | A lighter version of my usual process | fits the time box while keeping records, PRs and tests |
-| [D-0006](docs/decisions/0006-indent-python-with-tabs.md) | Tabs, enforced by `ruff format` | my standard across projects |
-| [D-0007](docs/decisions/0007-deliver-with-docker-compose-and-a-runbook.md) | Docker compose and a runbook, no live deploy | a reviewer can run everything locally; a server needs one command |
+| [D-0005](docs/decisions/0005-run-this-assessment-on-a-lite-process.md)             | A lighter version of my usual process                                                                      | fits the time box while keeping records, PRs and tests                                     |
+| [D-0006](docs/decisions/0006-indent-python-with-tabs.md)                           | Tabs, enforced by `ruff format`                                                                            | my standard across projects                                                                |
+| [D-0007](docs/decisions/0007-deliver-with-docker-compose-and-a-runbook.md)         | Docker compose and a runbook, no live deploy                                                               | a reviewer can run everything locally; a server needs one command                          |
 
 How the pieces fit: [docs/architecture/0001-pipeline.md](docs/architecture/0001-pipeline.md) (one run) and
 [docs/architecture/0002-gateway-submission.md](docs/architecture/0002-gateway-submission.md) (filing, and why
@@ -141,7 +141,8 @@ The full list, with the reasoning, is in [docs/research/0001-assessment-analysis
 
 1. **Line numbers** are file lines, with the header as line 1 (what an editor shows).
 2. **Conflicts are counted by row** (4 in the sample), with the number of groups (2) reported beside them. I asked
-   Etaxfiler which they mean ([Q-0001](docs/questions/0001-how-are-conflicts-counted.md)).
+   Etaxfiler which they mean ([Q-0001](docs/questions/0001-how-are-conflicts-counted.md)); no answer came before
+   submission, so this default stands.
 3. **Rounding**: each deduction is rounded half up to the cent; taxable pay is gross minus the rounded deductions;
    the band tax is exact; PAYE is rounded once. This reproduces all four examples to the cent.
 4. **Duplicates** compare the cleaned gross salary; other fields that differ are noted in the log. A group of
@@ -180,16 +181,32 @@ The full list, with the reasoning, is in [docs/research/0001-assessment-analysis
 
 ## How I worked
 
-> **Ryan to write this section in his own words before release.** The facts below are a starting point; replace them.
->
-> - Time: planning on 2026-12-11, about 14:30–15:45 EAT (reading the brief, probing the sample file, drafting the
->   one question), and 2026-12-12 10:25–10:35 (setting up the repository and records). The build ran from the first
->   commit at 11:00 EAT on 2026-12-12 to the release; the git history shows every step.
-> - AI: Claude Code (Anthropic) as a pair programmer. Prompts to answer in your words: what you asked it to do; what
->   you decided yourself (the stack, the rules, the process, every commit and merge); how you checked its work (the
->   brief's examples, deliberate breaks, a separate reviewing agent whose findings were fixed, live runs); what it got
->   wrong and you caught or it caught (for example PINs leaking into the server log, a double-filing path after a lost
->   gateway answer, a Windows console crash); what you would not hand to an AI.
+**Time.** Planning on 2026-12-11, about 14:30–15:45 EAT: reading the brief, probing the sample file by hand,
+sending my one question. Setting up the repository on 2026-12-12, 10:25–10:35. The build ran from the first commit
+at 11:00 to the last block's merge at 12:42; the git history shows every step. On 2026-12-13 I reviewed it all
+before releasing.
+
+**AI.** Claude Code (Anthropic) wrote the code, the tests and most of the documents. I directed it with my own
+agent skills and workflows: a written contract for each step, build then prove, and a record for every decision
+and problem. It looked up current library documentation (Context7, official docs) rather than relying on memory.
+Each block was its own branch and pull request, checked by GitHub Actions CI.
+
+**What I decided.** The stack, the data rules (fix only what is unambiguous, never guess, hold conflicts for a
+person), the rounding order, the question I sent Etaxfiler, and every commit and merge.
+
+**How I checked the work.**
+
+- I read each pull request's changes, and ran the tests, the API and the mock gateway myself in PyCharm.
+- Every test was proven by breaking the code on purpose and watching it fail.
+- A separate reviewing agent checked the three riskiest parts: the tax maths, the pipeline and the gateway. It said
+  "not proven" each time and found real gaps, all fixed. The rounding rules were not fully tested. Repeats of a
+  conflicting row were logged as duplicates. A batch that timed out could later be filed twice.
+- Before release I ran every README command from a fresh clone, checked the build line by line against the brief,
+  and fixed what that found. A CLI table hid data in a narrow terminal, and a malformed PIN reached the server log
+  in full.
+
+**What I caught.** During a live run I spotted full KRA PINs in the web server's access log. They are now masked
+([P-0002](docs/problems/0002-access-log-printed-kra-pins.md)).
 
 ## Project records
 

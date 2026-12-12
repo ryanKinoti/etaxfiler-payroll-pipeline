@@ -73,6 +73,6 @@ An integration test asserts the sample's counts and every exception line number;
   record, its identical repeats in the same file are held with it, not logged as duplicates, so every disagreeing
   row reaches the reviewer.
 
-> **DISCLAIMER NOTE (for Ryan to confirm):** a conflict held in one run is not remembered. If run 1 holds salaries
+> **DISCLAIMER NOTE (still to confirm):** a conflict held in one run is not remembered. If run 1 holds salaries
 > 100 and 200 for one PIN and period, and a later file sends only 100, that later run loads 100 as new. The later
 > file is treated as the employer's corrected answer; the earlier run's exceptions still show the conflict.

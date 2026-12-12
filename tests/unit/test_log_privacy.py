@@ -15,6 +15,12 @@ from payroll_pipeline.api.log_privacy import PinMaskingFilter, mask_pins, protec
 		("A347712782A and P698935572H", "A*********A and P*********H"),
 		("GET /runs/12/exceptions", "GET /runs/12/exceptions"),  # nothing PIN-shaped
 		("B123456789C", "B123456789C"),  # not a KRA PIN shape
+		# Whatever sits where the PIN goes in the path is masked, valid or not: a real PIN typed with one digit
+		# missing is still personal data.
+		("GET /employees/P12647844V/summary", "GET /employees/P********V/summary"),
+		("GET /employees/BADPIN/summary", "GET /employees/B****N/summary"),
+		("GET /employees/AB/summary", "GET /employees/**/summary"),
+		("GET /employees/P126478448V/summary?x=1", "GET /employees/P*********V/summary?x=1"),
 	],
 )
 def test_mask_pins(text: str, expected: str) -> None:

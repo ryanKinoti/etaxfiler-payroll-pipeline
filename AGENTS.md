@@ -2,7 +2,7 @@
 
 <!--
   The project's rulebook for every agent. Rules here; reasons in the PID. About 120 lines, under 8 KB.
-  Last synced with the PID: 2026-12-12 (PID document_version 0.1.8).
+  Last synced with the PID: 2026-12-13 (PID document_version 0.1.10).
 -->
 
 ## Project identity
@@ -11,12 +11,12 @@
 | ---------- | ----- |
 | Kind       | personal (a technical assessment for the Etaxfiler internship, Track B) |
 | Owner      | Ryan Kinoti |
-| Trading as | Ryan (personal project) |
+| Trading as | — (personal project) |
 | Client     | — |
 | Built on   | — |
 | Serves     | — |
 | Shipping   | — |
-| Local path | `interviews\etaxfiler` (outside the handbook's table, D-0005) |
+| Local path | `interviews\etaxfiler` (D-0005) |
 | GitHub     | `ryanKinoti/etaxfiler-payroll-pipeline` (private · public at submission) |
 | Deployment | none yet · Docker compose + `infra/00-deployment-runbook.md`, no live deploy (D-0007) |
 | Distribution | release only |
@@ -46,8 +46,6 @@ exceptions through an API and files the results with a mock gateway. **Status:**
 
 ## Commands
 
-`serve`, `run` and compose work once their block lands (PID Section 9).
-
 | Task | Command |
 | --- | --- |
 | Install | `uv sync` |
@@ -65,9 +63,9 @@ exceptions through an API and files the results with a mock gateway. **Status:**
 
 Commit checks: lint, format check, type check, test — all must pass.
 
-Versions: one number in `pyproject.toml` and the PID `project_version`, `vX.Y.Z-dev.N` toward the next release
-(`versioning`); PEP 440 spells `v0.1.0-dev.3` as `0.1.0.dev3` in `pyproject.toml`.
-Branches: stable master · line v0.1.x · work v0.1.x--<type>/<what> · merged by PR with a merge commit (`git-branch`).
+Versions: one number in `pyproject.toml` (and `uv.lock`) and the PID `project_version`; every commit is
+`vX.Y.Z-dev.N` toward the next release, a release is the plain `vX.Y.Z`; PEP 440 spells `v0.1.0-dev.3` as `0.1.0.dev3`.
+Branches: stable master · line v0.1.x · work v0.1.x--<type>/<what> · merged by PR with a merge commit.
 
 ## Rules
 
@@ -98,8 +96,11 @@ Branches: stable master · line v0.1.x · work v0.1.x--<type>/<what> · merged b
 - The API and the CLI only parse input, call the pipeline or submitter, and format output. (D-0001)
 - `tools/mock_gateway.py` and `data/payroll_sample.csv` are the provided files: never edit them. (D-0005)
 - Application logs carry the run id and counts — never a salary or a full KRA PIN; a test guards it. (PID Section 3)
-- The uvicorn access log masks PINs in request paths; keep `protect_access_log()` in `create_app`. (P-0002)
-- Everything the CLI prints and the report is plain ASCII: a Windows console (cp1252) cannot print arrows or dashes.
+- The uvicorn access log masks whatever sits in the PIN position of `/employees/...`, valid or not, and any
+  PIN-shaped text; keep `protect_access_log()` in `create_app`. (P-0002)
+- Our own CLI text and the report are plain ASCII: a Windows console (cp1252) cannot print arrows or dashes. Rich
+  draws table borders itself (Unicode on a UTF-8 terminal, ASCII otherwise). CLI tables come from `make_table`, so a
+  cell wraps in a narrow terminal and is never cut short.
 
 ## Boundaries
 

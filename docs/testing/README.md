@@ -34,5 +34,5 @@ prover pass (D-0005).
 - `tests/fixtures/` — tiny CSVs, one per edge case.
 - Every test is proven: it fails when the rule it guards is broken on purpose, then passes once restored.
 
-> **DISCLAIMER NOTE:** the handbook's `test-results/` run reports are not used in this assessment (lite process, D-0005);
+> **DISCLAIMER NOTE:** my usual stored test-run reports (`test-results/`) are not used in this assessment (D-0005);
 > pytest's own output is the record.
