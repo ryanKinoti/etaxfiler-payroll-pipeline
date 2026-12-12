@@ -33,6 +33,9 @@ watch_for: a full PIN such as P126478448V in uvicorn's "GET /employees/... HTTP/
 - `api/log_privacy.py`: a logging filter on `uvicorn.access` masks PIN-shaped text (`P*********V`) in the message
   and its arguments. `create_app` attaches it once. Tests cover the masking, uvicorn's real record shape, and the
   wiring in `create_app`.
+- 2026-12-13, found in the release review: a malformed PIN (`BADPIN`, or a real PIN typed with a digit missing) was
+  not PIN-shaped, so it was logged whole. The filter now also masks whatever sits in the PIN position of
+  `/employees/...`, valid or not (`B****N`), with tests that fail without it.
 
 ## Prevention
 

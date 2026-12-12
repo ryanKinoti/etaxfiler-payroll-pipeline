@@ -2,7 +2,7 @@
 
 <!--
   The project's rulebook for every agent. Rules here; reasons in the PID. About 120 lines, under 8 KB.
-  Last synced with the PID: 2026-12-12 (PID document_version 0.1.8).
+  Last synced with the PID: 2026-12-13 (PID document_version 0.1.9).
 -->
 
 ## Project identity
@@ -45,8 +45,6 @@ exceptions through an API and files the results with a mock gateway. **Status:**
 | Checks | ruff 0.17 (tabs), mypy 2.4, pytest 9.2 + pytest-cov 7.1 | D-0001, D-0006 |
 
 ## Commands
-
-`serve`, `run` and compose work once their block lands (PID Section 9).
 
 | Task | Command |
 | --- | --- |
@@ -98,8 +96,11 @@ Branches: stable master · line v0.1.x · work v0.1.x--<type>/<what> · merged b
 - The API and the CLI only parse input, call the pipeline or submitter, and format output. (D-0001)
 - `tools/mock_gateway.py` and `data/payroll_sample.csv` are the provided files: never edit them. (D-0005)
 - Application logs carry the run id and counts — never a salary or a full KRA PIN; a test guards it. (PID Section 3)
-- The uvicorn access log masks PINs in request paths; keep `protect_access_log()` in `create_app`. (P-0002)
-- Everything the CLI prints and the report is plain ASCII: a Windows console (cp1252) cannot print arrows or dashes.
+- The uvicorn access log masks whatever sits in the PIN position of `/employees/...`, valid or not, and any
+  PIN-shaped text; keep `protect_access_log()` in `create_app`. (P-0002)
+- Our own CLI text and the report are plain ASCII: a Windows console (cp1252) cannot print arrows or dashes. Rich
+  draws table borders itself (Unicode on a UTF-8 terminal, ASCII otherwise). CLI tables come from `make_table`, so a
+  cell wraps in a narrow terminal and is never cut short.
 
 ## Boundaries
 

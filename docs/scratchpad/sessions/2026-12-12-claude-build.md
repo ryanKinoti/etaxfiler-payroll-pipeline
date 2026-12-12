@@ -2,31 +2,31 @@
 id: 2026-12-12-claude-build
 date: 2026-12-12
 agent: Claude Code (Opus 5.5)
-branch: master
+branch: master, v0.1.x and its work branches
 commits: ["v0.0.0 - docs(inception)", "v0.1.0-dev.1 - chore(scaffold)", "v0.1.0-dev.2 - feat(tax)", "v0.1.0-dev.3 - feat(ingest)", "v0.1.0-dev.4 - feat(pipeline)", "v0.1.0-dev.5 - feat(api)", "v0.1.0-dev.6 - feat(gateway)", "v0.1.0-dev.7 - feat(cli)", "v0.1.0-dev.8 - chore(delivery)"]
 problems: [P-0001, P-0002]
 decisions: [D-0001, D-0002, D-0003, D-0004, D-0005, D-0006, D-0007]
 workstream: —
-outcome: in-progress
+outcome: partly-done
 ---
 
 # Session 2026-12-12 — plan and build the assessment
 
 ## Checkpoint
 
-Written: 2026-12-12T10:31+03:00
-Task and permission: Ryan asked to plan, set up and build the Track B assessment; GitHub repo creation approved;
-commits, pushes and merges only when he asks.
-Done: analysis (docs/research/0001), PID, D-0001…D-0007, Q-0001, AGENTS.md, README skeleton, docs front door.
+Written: 2026-12-12T12:44+03:00
+Task and permission: plan, set up and build the Track B assessment; commits, pushes, PRs and merges only on Ryan's
+yes for each step. Ryan closed the session to review everything in a new one.
+Done: blocks 1-8 merged into v0.1.x by PRs #1-#8 (CI green); 268 tests, 100% coverage; full docs-sync.
 In flight / attempted / failed: none
-Uncommitted: every inception file, until the 11:00 commit
-Temporary files: the probe script in the session scratchpad (outside the repository)
-Decided: stack, rules, lite process, tabs, location, GitHub name, port 8000, no licence, T0 = 11:00 ·
-Proposed: D-0001…D-0007 await formal review
-Open questions: Q-0001
-Lessons: none
-Next step: the inception commit at 11:00, then line v0.1.x and the scaffold block
-Re-read first: PID.md Section 9, AGENTS.md, docs/research/0001-assessment-analysis.md
+Uncommitted: NOW.md and this log (the hand-over)
+Temporary files: the session scratchpad (probe, smoke and prover files), cleared at session end
+Decided: stack, rules, lite process, tabs, location, GitHub name, port 8000, no licence, T0 = 11:00, ask at each step
+Proposed: D-0001...D-0007 await formal review; D-0003 conflict-memory note; TUI left out
+Open questions: Q-0001 (asked by email)
+Lessons: P-0001, P-0002; the prover found real gaps in all three critical blocks
+Next step: Ryan's review, then the How I worked note and the release (NOW.md)
+Re-read first: docs/scratchpad/NOW.md, PID.md Section 0 and 9, README.md
 
 ## Goal
 
@@ -92,3 +92,7 @@ commit, and built in about 6 hours from it.
 24. 2026-12-12 12:38 EAT — docs-sync full: 31 docs checked; 8 fixed (PID status, roadmap and limitations; testing;
     CI-CD link; architecture tables; D-0007 note; two README overclaims); 0 conflicts; 0 cannot verify. Saved in
     `v0.1.0-dev.8 - chore(delivery)`.
+25. 2026-12-12 12:42 EAT — PR #8 merged into `v0.1.x` (CI green). The build is finished; the release waits on Ryan's
+    "How I worked" note.
+26. 2026-12-12 12:44 EAT — Ryan closed the session to review the work in a new one. NOW.md and this log written as
+    the hand-over and left uncommitted.

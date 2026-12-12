@@ -10,10 +10,10 @@ annexes: []
 status: active
 confidentiality: public # private on GitHub while it is built, public at submission (D-0005)
 repository: https://github.com/ryanKinoti/etaxfiler-payroll-pipeline
-document_version: 0.1.8
+document_version: 0.1.9
 created: 2026-12-12
-last_updated: 2026-12-12
-project_version: v0.1.0-dev.8
+last_updated: 2026-12-13
+project_version: v0.1.0-dev.9
 ---
 
 # PID — Etaxfiler payroll pipeline (assessment, Track B)
@@ -341,7 +341,7 @@ All seven were approved by Ryan in chat (2026-12-11 and 2026-12-12) and await hi
 **Milestones:**
 
 1. Inception commit `v0.0.0` on `master` — 2026-12-12 11:00 EAT.
-2. Release `v0.1.0` tagged and the repository made public — 2026-12-12, after the "How I worked" note.
+2. Release `v0.1.0` tagged and the repository made public — 2026-12-13, after the "How I worked" note.
 3. Link sent by email reply — before 2026-12-13 12:37 EAT.
 
 ### Now (next 1–3 steps)
@@ -369,6 +369,10 @@ Each block was one work branch off `v0.1.x`, merged by PR with a merge commit (D
 | 6 Gateway submission (prover: not proven → fixed) | 15:00–16:00 | 12:22 | #6 |
 | 7 CLI, report, saved sample run | 16:00–16:30 | 12:33 | #7 |
 | 8 Docker, runbook, README, docs sync, release | 16:30–17:00 | in progress | — |
+
+2026-12-13, release review: a clean-clone run of every README command (CLI, API, re-run, Docker) passed and found
+six small issues; five were fixed in `v0.1.0-dev.9 - fix(output)`, and the sixth (compose builds the image twice)
+was kept on purpose: sharing one image would need extra compose settings for a small saving.
 
 ### Later (horizon)
 

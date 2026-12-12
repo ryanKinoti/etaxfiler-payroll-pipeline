@@ -106,7 +106,7 @@ uv run pytest --cov=payroll_pipeline --cov-report=term-missing  # with coverage 
 uv run ruff check . && uv run ruff format --check . && uv run mypy   # lint, format, types
 ```
 
-- **268 tests**, one command, about 7 seconds. CI runs all of them on every pull request and on every push to
+- **275 tests**, one command, about 10 seconds. CI runs all of them on every pull request and on every push to
   `master` or a release line.
 - **Tax**: the brief's four examples in every column, every band boundary and one cent either side, the caps, the
   floors and half-up rounding.
@@ -141,7 +141,8 @@ The full list, with the reasoning, is in [docs/research/0001-assessment-analysis
 
 1. **Line numbers** are file lines, with the header as line 1 (what an editor shows).
 2. **Conflicts are counted by row** (4 in the sample), with the number of groups (2) reported beside them. I asked
-   Etaxfiler which they mean ([Q-0001](docs/questions/0001-how-are-conflicts-counted.md)).
+   Etaxfiler which they mean ([Q-0001](docs/questions/0001-how-are-conflicts-counted.md)); no answer came before
+   submission, so this default stands.
 3. **Rounding**: each deduction is rounded half up to the cent; taxable pay is gross minus the rounded deductions;
    the band tax is exact; PAYE is rounded once. This reproduces all four examples to the cent.
 4. **Duplicates** compare the cleaned gross salary; other fields that differ are noted in the log. A group of
