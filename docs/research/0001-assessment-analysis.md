@@ -2,7 +2,7 @@
 
 [Etaxfiler payroll pipeline](../../README.md) › [Docs](../README.md) › **0001 Assessment analysis**
 
-> Written 2026-12-11 by Claude Code (Opus 5.5) with Ryan, before any code. It paraphrases the two assessment PDFs
+> Written 2026-12-11 with Claude Code, before any code. It paraphrases the two assessment PDFs
 > (not committed, D-0005) and records what a probe of the sample file found.
 
 ## 1. The brief in short
@@ -107,7 +107,7 @@ Fixed rather than rejected: 5 (`Aug 2026`), 6 (`KES 62,000`), 9 (lowercase PIN),
 | 4 | A row with several problems | Every reason listed | D-0003 |
 | 5 | Order of checks | Clean → validate → dedupe | D-0003 |
 | 6 | Three or more rows, mixed | The whole group is a conflict | D-0003 |
-| 7 | Re-running the same file | Upsert on (PIN, period); reported as unchanged | D-0003 |
+| 7 | Re-running the same file | One record per (PIN, period), never written twice; reported as unchanged | D-0003 |
 | 8 | A later file changes a stored salary | A conflict, never an overwrite | D-0003 |
 | 9 | Gross with more than 2 decimals | Rejected | D-0003 |
 | 10 | Accepted formats | The brief's plus close variants (`Ksh`, `August 2026`, `9/2026`) | D-0003 |

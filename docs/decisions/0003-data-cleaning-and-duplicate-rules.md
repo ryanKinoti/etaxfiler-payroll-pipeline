@@ -66,3 +66,13 @@ counted and what happens when a later file changes a stored row.
 ### Confirmation
 
 An integration test asserts the sample's counts and every exception line number; a test runs the file twice.
+
+## More Information
+
+- 2026-12-12 (prover finding F1): rule 6 also applies against the database. When a row conflicts with the stored
+  record, its identical repeats in the same file are held with it, not logged as duplicates, so every disagreeing
+  row reaches the reviewer.
+
+> **DISCLAIMER NOTE (still to confirm):** a conflict held in one run is not remembered. If run 1 holds salaries
+> 100 and 200 for one PIN and period, and a later file sends only 100, that later run loads 100 as new. The later
+> file is treated as the employer's corrected answer; the earlier run's exceptions still show the conflict.

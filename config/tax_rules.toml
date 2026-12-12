@@ -1,0 +1,45 @@
+# Tax rules for the assessment (D-0002).
+# These are the brief's simplified rates, not a statement of current Kenyan tax law.
+# Every amount and rate is a string, so it loads as an exact Decimal: a plain TOML number would load as a float.
+# Change a rate here and the calculation follows; no code holds a rate.
+
+# Periods outside this year are rejected by validation.
+tax_year = 2026
+
+[nssf]
+# Employee contribution: a share of gross pay, capped.
+rate = "0.06"
+cap = "4320"
+
+[shif]
+# Social Health Insurance Fund: a share of gross pay, with a floor.
+rate = "0.0275"
+minimum = "300"
+
+[housing_levy]
+rate = "0.015"
+
+[paye]
+# Subtracted from the tax; PAYE never goes below zero.
+personal_relief = "2400"
+
+# Bands on taxable pay, lowest first. `width` is how much pay the band covers;
+# the last band has no width and takes everything above the others.
+[[paye.bands]]
+width = "24000"
+rate = "0.10"
+
+[[paye.bands]]
+width = "8333"
+rate = "0.25"
+
+[[paye.bands]]
+width = "467667"
+rate = "0.30"
+
+[[paye.bands]]
+width = "300000"
+rate = "0.325"
+
+[[paye.bands]]
+rate = "0.35"

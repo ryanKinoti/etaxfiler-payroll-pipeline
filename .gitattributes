@@ -2,3 +2,7 @@
 *.bat text eol=crlf
 *.cmd text eol=crlf
 *.ps1 text eol=crlf
+
+# Provided assessment files: stored byte-for-byte, no line-ending conversion (D-0005).
+data/payroll_sample.csv -text
+tools/mock_gateway.py -text

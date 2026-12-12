@@ -3,7 +3,7 @@ id: Q-0001
 title: Does "conflicts" in GET /runs/{id} count rows or PIN-and-period groups?
 status: open
 raised: 2026-12-11
-raised_by: Claude Code (Opus 5.5), sent by Ryan to Etaxfiler by email
+raised_by: me, drafted with Claude Code, sent to Etaxfiler by email
 answered:
 answer:
 blocks: nothing yet — a default is in place (D-0003)
@@ -21,7 +21,8 @@ holding 4 rows; "conflicts" could mean either.
 ## What we know
 
 - The brief says to put all the conflicting rows in a conflict list (assignment, section 2, 2026-12-11).
-- Ryan asked Etaxfiler this as the one allowed question (email, 2026-12-11); the answer goes to all candidates.
+- I asked Etaxfiler this as the one allowed question (email, 2026-12-11); the answer goes to all candidates.
+- No answer had arrived by submission (2026-12-13); the default in D-0003 stands.
 
 ## Options
 

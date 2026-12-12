@@ -1,0 +1,28 @@
+# The whole system on one machine: the API and the provided mock gateway (D-0007).
+#   docker compose up --build      then open http://127.0.0.1:8000/docs
+# Ports are published on 127.0.0.1 only: reachable from this machine, not from the network.
+
+services:
+  gateway:
+    build: .
+    # The provided gateway listens on 127.0.0.1 only, which another container cannot reach.
+    # The launcher serves the same, unchanged handler on 0.0.0.0 inside the container.
+    command: ["python", "tools/serve_mock_gateway.py", "--host", "0.0.0.0", "--port", "8099"]
+    healthcheck:
+      disable: true # the image's health check is for the API
+    ports:
+      - "127.0.0.1:8099:8099"
+
+  api:
+    build: .
+    environment:
+      GATEWAY_URL: http://gateway:8099
+    depends_on:
+      - gateway
+    ports:
+      - "127.0.0.1:${API_PORT:-8000}:8000"
+    volumes:
+      - payroll-data:/data # the SQLite database survives restarts
+
+volumes:
+  payroll-data:

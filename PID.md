@@ -2,7 +2,7 @@
 document: Project Intelligence Document (PID)
 template_version: 2.4.0
 project: Etaxfiler payroll pipeline (assessment, Track B)
-owner: Ryan Kinoti # always — everything Ryan builds belongs to Ryan
+owner: Ryan Kinoti
 trading_as: "—" # personal project
 client: "—"
 type: experiment # a time-boxed technical assessment for the Etaxfiler internship
@@ -10,10 +10,10 @@ annexes: []
 status: active
 confidentiality: public # private on GitHub while it is built, public at submission (D-0005)
 repository: https://github.com/ryanKinoti/etaxfiler-payroll-pipeline
-document_version: 0.1.0
+document_version: 0.1.11
 created: 2026-12-12
-last_updated: 2026-12-12
-project_version: v0.0.0
+last_updated: 2026-12-13
+project_version: v0.1.0
 ---
 
 # PID — Etaxfiler payroll pipeline (assessment, Track B)
@@ -28,19 +28,20 @@ project_version: v0.0.0
 ## 0. Read This First
 
 **What it is:** a backend pipeline and API that cleans a messy payroll file, calculates monthly PAYE and files it
-with a mock tax-authority gateway — Ryan's answer to the Etaxfiler internship assessment, Track B.
+with a mock tax-authority gateway — my answer to the Etaxfiler internship assessment, Track B.
 
-**Why it exists:** to show, in 6 focused hours, correct data handling, exact tax maths and safe integration that Ryan
+**Why it exists:** to show, in 6 focused hours, correct data handling, exact tax maths and safe integration that I
 can explain and change live in a 45-minute interview.
 
-**Phase:** building — inception on 2026-12-12 11:00 EAT; the build runs 11:00–17:00 EAT the same day.
+**Phase:** released — `v0.1.0` (2026-12-13). All eight blocks were built on 2026-12-12 between 11:00 and 12:42 EAT,
+then reviewed and fixed on 2026-12-13.
 
 **In progress now:**
 
-1. The build plan, block by block — [Section 9](#9-direction).
+1. Submission: the repository made public and the link sent by email — [Section 9](#9-direction).
 
-**Blocked by:** nothing. [Q-0001](docs/questions/0001-how-are-conflicts-counted.md) is asked by email; a default is in
-place ([D-0003](docs/decisions/0003-data-cleaning-and-duplicate-rules.md)).
+**Blocked by:** nothing. [Q-0001](docs/questions/0001-how-are-conflicts-counted.md) had no answer by submission; the
+default in [D-0003](docs/decisions/0003-data-cleaning-and-duplicate-rules.md) stands.
 
 **Hard deadline:** Sunday 2026-12-13 12:37 EAT (submission: a public GitHub link by email reply).
 
@@ -99,7 +100,7 @@ place ([D-0003](docs/decisions/0003-data-cleaning-and-duplicate-rules.md)).
 1. Counts that do not match the reviewer's, or a row that disappears without a reason.
 2. A tax figure that is off by a cent (floating point, or rounding in the wrong place).
 3. A retry that files a batch twice, or a gateway rejection that is lost.
-4. A project that does not start on the reviewer's machine, or code Ryan cannot explain line by line.
+4. A project that does not start on the reviewer's machine, or code I cannot explain line by line.
 
 **Scope — and what this project is NOT:**
 
@@ -182,7 +183,9 @@ place ([D-0003](docs/decisions/0003-data-cleaning-and-duplicate-rules.md)).
 **Data Sensitivity:**
 
 - The sample data is made up (the brief says so). In production, KRA PINs and salaries are personal data under
-  Kenya's Data Protection Act 2019: logs must never print salaries or full PINs — the code follows that rule now.
+  Kenya's Data Protection Act 2019: application logs must never print salaries or full PINs (a test guards it).
+- The run records in the database (`run_exceptions`, `run_log`) do hold PINs and amounts: a reviewer needs them to
+  act. In production they would sit behind authentication, like the records themselves.
 
 **Security and Threat Model:**
 
@@ -209,7 +212,7 @@ place ([D-0003](docs/decisions/0003-data-cleaning-and-duplicate-rules.md)).
 
 **Maintainability — the Solo-Maintainer Constraint:**
 
-- Small modules (under ~200 lines), one rule per function, no framework magic Ryan cannot explain in the interview.
+- Small modules (all under 300 lines, most under 200), one rule per function, no framework magic I cannot explain in the interview.
 
 ---
 
@@ -220,7 +223,7 @@ place ([D-0003](docs/decisions/0003-data-cleaning-and-duplicate-rules.md)).
 | Layer | Technology (version) | Why | Confidence | Alternatives considered | Decision |
 | --- | --- | --- | --- | --- | --- |
 | Language | Python 3.13 | the brief allows Python or Node.js; `Decimal` is exact money maths in the standard library | high | Node.js (TypeScript) | [D-0001](docs/decisions/0001-use-python-fastapi-and-sqlite.md) |
-| API | FastAPI 0.167 + uvicorn 0.56 | typed responses and a free `/docs` page reviewers can try | high | Flask, Django | [D-0001](docs/decisions/0001-use-python-fastapi-and-sqlite.md) |
+| API | FastAPI 0.168 + uvicorn 0.56 | typed responses and a free `/docs` page reviewers can try | high | Flask, Django | [D-0001](docs/decisions/0001-use-python-fastapi-and-sqlite.md) |
 | Database | SQLite via the built-in `sqlite3` | zero setup for reviewers; a unique key makes re-runs safe | high | PostgreSQL, SQLAlchemy | [D-0001](docs/decisions/0001-use-python-fastapi-and-sqlite.md) |
 | HTTP client | httpx 0.29 | timeouts, and `MockTransport` to fake the gateway in tests | high | requests, urllib | [D-0001](docs/decisions/0001-use-python-fastapi-and-sqlite.md) |
 | CLI | Typer 0.29 + Rich 15 | readable commands and tables in a few lines | medium | argparse, click | [D-0001](docs/decisions/0001-use-python-fastapi-and-sqlite.md) |
@@ -228,12 +231,12 @@ place ([D-0003](docs/decisions/0003-data-cleaning-and-duplicate-rules.md)).
 | Packaging | uv | one command installs Python and the locked dependencies | high | pip + venv, Poetry | [D-0001](docs/decisions/0001-use-python-fastapi-and-sqlite.md) |
 | Delivery | Docker compose + runbook | "clone and run" and "run on a server" from one setup | high | a live cloud deploy | [D-0007](docs/decisions/0007-deliver-with-docker-compose-and-a-runbook.md) |
 
-Versions are the latest on PyPI, checked 2026-12-11; `uv.lock` pins the exact ones.
+Versions are the latest on PyPI, checked 2026-12-11 (FastAPI 0.168.0 on 2026-12-12); `uv.lock` pins the exact ones.
 
 **Why This Stack Was Chosen:**
 
-- Ryan leaned to Python + FastAPI + pytest before reading the brief, and uses Python daily — that familiarity is a
-  real reason here, because the interview asks him to change the code live.
+- I leaned to Python + FastAPI + pytest before reading the brief, and use Python daily — that familiarity is a
+  real reason here, because the interview asks me to change the code live.
 - The brief's own constraints (exact decimals, a small data set, a reviewer who must run it) point the same way.
 
 **Architecture Diagram:**
@@ -252,6 +255,8 @@ API (FastAPI) and CLI (Typer) are two doors onto the same pipeline and submitter
 
 **Project Structure:**
 
+- How one run works: [docs/architecture/0001-pipeline.md](docs/architecture/0001-pipeline.md); how it is filed:
+  [docs/architecture/0002-gateway-submission.md](docs/architecture/0002-gateway-submission.md).
 - `src/payroll_pipeline/` holds the code in layers: `ingest/` (read, clean, validate, dedupe), `storage/`,
   `gateway/`, `api/`, plus `tax.py`, `rules.py`, `pipeline.py`, `report.py` and `cli.py`.
 - `config/tax_rules.toml` holds every rate; `data/` and `tools/` hold the provided file and mock gateway, unchanged.
@@ -259,16 +264,22 @@ API (FastAPI) and CLI (Typer) are two doors onto the same pipeline and submitter
 
 **Environments, Deployment and Secrets:**
 
-- Local only, plus Docker compose for a server ([D-0007](docs/decisions/0007-deliver-with-docker-compose-and-a-runbook.md)).
-- No secrets exist; settings come from environment variables listed in `.env.example` (added at scaffold).
+- Local only, plus Docker compose for a server
+  ([D-0007](docs/decisions/0007-deliver-with-docker-compose-and-a-runbook.md)).
+- No secrets exist; settings come from environment variables listed in [.env.example](.env.example),
+  read by `settings.py`.
 - API on port 8000 (`API_PORT` overrides it); the mock gateway's port 8099 is fixed by the provided file.
 
 **Known Limitations:**
 
+- No authentication: anyone who can reach the API can use it (the runbook puts it behind HTTPS and a login).
 - The mock gateway keeps its idempotency store in memory: restart it and old keys are forgotten. Our own submission
-  records are the real guard against filing twice.
-- The mock gateway binds to 127.0.0.1 only, which a separate Docker container cannot reach; compose works around it
-  without editing the file.
+  records stop a resend of anything accepted; a batch whose answer was lost just before a restart could be filed
+  again (D-0004 note).
+- Filing runs inside the request: one submit can take about 170 s at worst. A background queue would be better.
+- A `Retry-After` given as a date is ignored; SQLite has one writer at a time.
+- The mock gateway binds to 127.0.0.1 only, which a separate Docker container cannot reach: compose runs it through
+  `tools/serve_mock_gateway.py` on 0.0.0.0, with the provided file unchanged.
 
 ---
 
@@ -277,13 +288,15 @@ API (FastAPI) and CLI (Typer) are two doors onto the same pipeline and submitter
 **Testing Strategy:**
 
 - pytest, one command. Critical core: the tax calculation, the cleaning and validation rules, dedupe and re-run
-  safety, and the retry/idempotency logic. Coverage floor 80%. `docs/testing/` is written at scaffold time.
+  safety, and the retry/idempotency logic. Coverage floor 80%.
+  Details: [docs/testing/README.md](docs/testing/README.md).
 
 **Error Handling and Logging Conventions:**
 
 - API errors share one shape: status code, error code, human message.
 - Bad rows are data, not errors: they become exceptions with reasons and never stop a run.
-- Logs carry the run id, line number and rule name — never a salary or a full PIN.
+- Application logs carry the run id and counts — never a salary or a full PIN. The run records in the database
+  hold the row data a reviewer needs.
 
 ---
 
@@ -299,7 +312,8 @@ API (FastAPI) and CLI (Typer) are two doors onto the same pipeline and submitter
 | [D-0006](docs/decisions/0006-indent-python-with-tabs.md) | Indent Python with tabs | proposed | 2026-12-12 |
 | [D-0007](docs/decisions/0007-deliver-with-docker-compose-and-a-runbook.md) | Docker compose and a runbook, no live deploy; API port 8000 | proposed | 2026-12-12 |
 
-All seven were approved by Ryan in chat (2026-12-11 and 2026-12-12) and await his formal review.
+I chose all seven while planning and building (2026-12-11 and 2026-12-12); they stay `proposed` until I review
+them together.
 
 ---
 
@@ -315,7 +329,7 @@ All seven were approved by Ryan in chat (2026-12-11 and 2026-12-12) and await hi
 
 | ID | Problem (one line) | Severity | First noticed | Status |
 | --- | --- | --- | --- | --- |
-| none yet | | | | |
+| none open | | | | |
 
 **Severity scale:** 🔴 Blocking (prevents correct operation) | 🟡 Significant (creates meaningful friction or risk) | 🟢 Minor (annoying but manageable)
 
@@ -323,37 +337,54 @@ All seven were approved by Ryan in chat (2026-12-11 and 2026-12-12) and await hi
 
 ## 9. Direction
 
-**Last updated:** 2026-12-12
+**Last updated:** 2026-12-13
 
 **Milestones:**
 
 1. Inception commit `v0.0.0` on `master` — 2026-12-12 11:00 EAT.
-2. Release `v0.1.0` tagged and the repository made public — 2026-12-12 17:00 EAT.
+2. Release `v0.1.0` on `master`, tagged, and the repository made public — 2026-12-13.
 3. Link sent by email reply — before 2026-12-13 12:37 EAT.
+
+### Releases
+
+| Version | Date | What it ships |
+| --- | --- | --- |
+| `v0.1.0` | 2026-12-13 | The whole assessment: cleaning and validation of the payroll CSV, duplicates and conflicts, exact PAYE from `config/tax_rules.toml`, SQLite storage with safe re-runs, the HTTP API, filing with the gateway (content-hash keys, safe retries, stored receipts), the CLI, a data-quality report, the saved sample run, Docker compose and a runbook; 275 tests, 100% coverage |
 
 ### Now (next 1–3 steps)
 
-Each block is one work branch off `v0.1.x`, merged by PR with a merge commit (D-0005). Times are EAT on 2026-12-12.
+1. The repository made public, and the link sent by email reply.
+2. Interview preparation: walk through the code from the CSV up, and rehearse small live changes.
 
-1. 11:00–11:30 — Scaffold: uv project, ruff (tabs), mypy, pytest, CI, `.run/`, `.env.example`, the provided files,
-   `docs/testing/` and `docs/ci-cd/`. Branch `v0.1.x--chore/scaffold`.
-2. 11:30–12:15 — Tax rules and calculator, with the 4 examples and the band boundaries. Branch
-   `v0.1.x--feat/tax-calculator`. Prover pass.
-3. 12:15–13:15 — Cleaning and validation. Branch `v0.1.x--feat/cleaning-validation`.
+### Next (steps 3–10)
 
-### Next (steps 4–10)
+3. My review of D-0001 … D-0007 together (each chosen during the build, still `proposed`).
+4. Act on Etaxfiler's answer to Q-0001 if it arrives.
 
-4. 13:15–14:15 — Dedupe, SQLite storage, pipeline, the run-twice test. Branch `v0.1.x--feat/pipeline-storage`.
-   Prover pass.
-5. 14:15–15:00 — API. Branch `v0.1.x--feat/api`.
-6. 15:00–16:00 — Gateway client and submitter. Branch `v0.1.x--feat/gateway-submission`. Prover pass.
-7. 16:00–16:30 — CLI, data-quality report, saved sample run. Branch `v0.1.x--feat/cli-report`.
-8. 16:30–17:00 — Docker compose, runbook, README, full docs-sync, release PR `v0.1.x` → `master`, tag `v0.1.0`,
-   make the repository public.
+### Build log (planned box → actual, EAT, 2026-12-12)
+
+Each block was one work branch off `v0.1.x`, merged by PR with a merge commit (D-0005).
+
+| Block | Planned | Done | PR |
+| --- | --- | --- | --- |
+| 1 Scaffold | 11:00–11:30 | 11:08 | #1 |
+| 2 Tax calculator (prover: not proven → fixed) | 11:30–12:15 | 11:22 | #2 |
+| 3 Cleaning and validation | 12:15–13:15 | 11:31 | #3 |
+| 4 Dedupe, storage, pipeline (prover: not proven → fixed) | 13:15–14:15 | 11:49 | #4 |
+| 5 API | 14:15–15:00 | 11:57 | #5 |
+| 6 Gateway submission (prover: not proven → fixed) | 15:00–16:00 | 12:22 | #6 |
+| 7 CLI, report, saved sample run | 16:00–16:30 | 12:33 | #7 |
+| 8 Docker, runbook, README, docs sync | 16:30–17:00 | 12:42 | #8 |
+| Review fixes, "How I worked" note (2026-12-13) | — | 02:37 | #9 |
+
+2026-12-13, release review: a clean-clone run of every README command (CLI, API, re-run, Docker) passed and found
+six small issues; five were fixed in `v0.1.0-dev.9 - fix(output)`, and the sixth (compose builds the image twice)
+was kept on purpose: sharing one image would need extra compose settings for a small saving.
 
 ### Later (horizon)
 
-- A TUI (Textual) to browse runs and exceptions — only if an hour ahead at 16:00.
+- A TUI (Textual) to browse runs and exceptions — not built; the CLI covers the brief's "script that shows runs and
+  exceptions".
 - Authentication, PostgreSQL, a submission queue that survives restarts — the README's "with more time" list.
 
 ---
@@ -379,4 +410,4 @@ Each block is one work branch off `v0.1.x`, merged by PR with a merge commit (D-
 ## Appendix: Architectural Decision Framework
 
 > The checklist was walked for D-0001; its answers are in that record. The full checklist lives in the
-> `pid-methodology` template and is not repeated here, to keep this assessment's PID short (D-0005).
+> template I use for every PID and is not repeated here, to keep this assessment's PID short (D-0005).

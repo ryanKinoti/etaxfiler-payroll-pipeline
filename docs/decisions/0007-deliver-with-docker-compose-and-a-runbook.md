@@ -44,5 +44,8 @@ from the core.
 - Good, because `docker compose up` gives a reviewer the whole system.
 - Bad, because there is no URL to click; the README says why.
 
-> **DISCLAIMER NOTE:** port 8000 is not yet in Ryan's port register (`~/.agents/dev-ports.md`); a handbook line is
-> proposed separately.
+## More Information
+
+- 2026-12-12: of the two workarounds for the gateway's 127.0.0.1 binding, the launcher was chosen:
+  `tools/serve_mock_gateway.py` serves the provided handler, unchanged, on 0.0.0.0 in compose and on a free port in
+  tests. Compose was built and run end to end (health, upload, submit through the gateway container, masked logs).
