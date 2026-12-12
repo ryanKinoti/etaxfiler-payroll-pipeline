@@ -1,0 +1,43 @@
+---
+id: 2026-12-12-claude-build
+date: 2026-12-12
+agent: Claude Code (Opus 5.5)
+branch: master
+commits: ["v0.0.0 - docs(inception)"]
+problems: []
+decisions: [D-0001, D-0002, D-0003, D-0004, D-0005, D-0006, D-0007]
+workstream: —
+outcome: in-progress
+---
+
+# Session 2026-12-12 — plan and build the assessment
+
+## Checkpoint
+
+Written: 2026-12-12T10:31+03:00
+Task and permission: Ryan asked to plan, set up and build the Track B assessment; GitHub repo creation approved;
+commits, pushes and merges only when he asks.
+Done: analysis (docs/research/0001), PID, D-0001…D-0007, Q-0001, AGENTS.md, README skeleton, docs front door.
+In flight / attempted / failed: none
+Uncommitted: every inception file, until the 11:00 commit
+Temporary files: the probe script in the session scratchpad (outside the repository)
+Decided: stack, rules, lite process, tabs, location, GitHub name, port 8000, no licence, T0 = 11:00 ·
+Proposed: D-0001…D-0007 await formal review
+Open questions: Q-0001
+Lessons: none
+Next step: the inception commit at 11:00, then line v0.1.x and the scaffold block
+Re-read first: PID.md Section 9, AGENTS.md, docs/research/0001-assessment-analysis.md
+
+## Goal
+
+Answer the Etaxfiler Track B assessment with a small, tested, explainable backend, planned in full before the first
+commit, and built in about 6 hours from it.
+
+## What happened
+
+1. 2026-12-11, about 14:30–15:45 EAT — read both PDFs, the sample file and the mock gateway; probed the file and the
+   tax examples with a throwaway script; wrote the requirements, ambiguities and the one question (sent by Ryan).
+2. 2026-12-11 — Ryan chose: lite process, tabs, repo root `interviews\etaxfiler`, public-ready from the start.
+3. 2026-12-12 10:25–10:35 EAT — created the private GitHub repo; wrote the PID, decisions, question, AGENTS.md,
+   README skeleton, docs front door, feature map and this log.
+4. 2026-12-12 11:00 EAT — inception commit `v0.0.0 - docs(inception)` on `master` (T0).

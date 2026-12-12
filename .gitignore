@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+build/
+dist/
+
+# Tools
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+test-results/
+
+# Local runtime data (the SQLite database and ad-hoc run output)
+*.db
+*.sqlite3
+var/
+
+# Editors and OS (.run/ is tracked on purpose: shared IDE run configurations)
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Assessment material is never committed (D-0005)
+*.pdf
+
+# Secret safety net
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.tfstate*
+*.tfvars
+!*.tfvars.example
