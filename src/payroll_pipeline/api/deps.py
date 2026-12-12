@@ -6,7 +6,9 @@ from typing import Annotated
 
 from fastapi import Depends, Request
 
+from payroll_pipeline.gateway.client import GatewayClient
 from payroll_pipeline.rules import TaxRules
+from payroll_pipeline.settings import Settings
 from payroll_pipeline.storage.db import connect
 
 
@@ -25,5 +27,27 @@ def get_rules(request: Request) -> TaxRules:
 	return rules
 
 
+def get_settings(request: Request) -> Settings:
+	"""The settings the app was created with."""
+	settings: Settings = request.app.state.settings
+	return settings
+
+
+def get_gateway(request: Request) -> Iterator[GatewayClient]:
+	"""A gateway client for this request, closed afterwards (tests replace this dependency)."""
+	settings: Settings = request.app.state.settings
+	client = GatewayClient(
+		settings.gateway_url,
+		max_attempts=settings.gateway_max_attempts,
+		timeout_seconds=settings.gateway_timeout_seconds,
+	)
+	try:
+		yield client
+	finally:
+		client.close()
+
+
 Db = Annotated[sqlite3.Connection, Depends(get_db)]
 Rules = Annotated[TaxRules, Depends(get_rules)]
+AppSettings = Annotated[Settings, Depends(get_settings)]
+Gateway = Annotated[GatewayClient, Depends(get_gateway)]

@@ -55,7 +55,7 @@ def _store_unique_row(
 	"""
 	stored = repository.find_record(connection, row.kra_pin, row.period)
 	if stored is None:
-		repository.insert_record(
+		record_id = repository.insert_record(
 			connection,
 			run_id=run_id,
 			line_number=row.line_number,
@@ -67,9 +67,11 @@ def _store_unique_row(
 			payment_date=row.payment_date,
 			paye=calculate_paye(row.gross_salary, rules),
 		)
+		repository.link_run_record(connection, run_id, record_id)
 		return "inserted", None
 	if Decimal(stored["gross_salary"]) == row.gross_salary:
 		repository.mark_seen(connection, stored["id"], run_id)
+		repository.link_run_record(connection, run_id, stored["id"])
 		return "unchanged", None
 	reason = (
 		f"{row.kra_pin} {row.period} is already stored with gross {stored['gross_salary']} "

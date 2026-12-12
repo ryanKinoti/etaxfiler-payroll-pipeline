@@ -8,11 +8,13 @@ from typing import Any
 import pytest
 from fastapi.testclient import TestClient
 
+from payroll_pipeline.api.deps import get_gateway
 from payroll_pipeline.api.log_privacy import PinMaskingFilter
 from payroll_pipeline.api.main import create_app
 from payroll_pipeline.api.routers import runs
 from payroll_pipeline.rules import RulesError
 from payroll_pipeline.settings import load_settings
+from tests.fakes import FakeGateway, fake_client
 
 REPO = Path(__file__).resolve().parents[2]
 SAMPLE = REPO / "data" / "payroll_sample.csv"
@@ -201,3 +203,61 @@ def test_starting_the_app_masks_pins_in_the_access_log(tmp_path: Path) -> None:
 	)
 
 	assert any(isinstance(existing, PinMaskingFilter) for existing in access.filters)
+
+
+# ── Filing with the gateway ──────────────────────────────────────────────────
+
+
+def _use_gateway(client: TestClient, gateway: FakeGateway) -> None:
+	client.app.dependency_overrides[get_gateway] = lambda: fake_client(gateway)  # type: ignore[attr-defined]
+
+
+def test_submit_files_the_run_and_the_batches_show_their_receipts(client: TestClient, gateway: FakeGateway) -> None:
+	_use_gateway(client, gateway)
+	run_id = _upload(client).json()["id"]
+
+	submitted = client.post(f"/runs/{run_id}/submit").json()
+
+	assert submitted == {
+		"run_id": run_id,
+		"batches": 5,
+		"accepted": 47,
+		"rejected": 0,
+		"failed": 0,
+		"receipts": ["RCPT-00001", "RCPT-00002", "RCPT-00003", "RCPT-00004", "RCPT-00005"],
+	}
+	batches = client.get(f"/runs/{run_id}/submissions").json()["batches"]
+	assert [(b["status"], b["receipt"], b["accepted"]) for b in batches][-1] == ("processed", "RCPT-00005", 7)
+	assert all(len(b["idempotency_key"]) == 64 and b["problems"] == [] for b in batches)
+	assert client.post(f"/runs/{run_id}/submit").json()["batches"] == 0
+
+
+def test_a_gateway_that_is_down_is_reported_not_raised(client: TestClient, gateway: FakeGateway) -> None:
+	_use_gateway(client, gateway)
+	gateway.down = True
+	run_id = _upload(client).json()["id"]
+
+	response = client.post(f"/runs/{run_id}/submit")
+
+	assert response.status_code == 200
+	assert (response.json()["failed"], response.json()["accepted"]) == (47, 0)
+	batches = client.get(f"/runs/{run_id}/submissions").json()["batches"]
+	assert {b["status"] for b in batches} == {"failed"}
+	assert batches[0]["problems"][0]["outcome"] == "failed"
+
+
+@pytest.mark.parametrize(("method", "path"), [("post", "/runs/99/submit"), ("get", "/runs/99/submissions")])
+def test_submitting_an_unknown_run_is_a_404(client: TestClient, method: str, path: str) -> None:
+	_error(client.request(method, path), 404, "run_not_found")
+
+
+def test_the_real_gateway_dependency_points_at_the_configured_url(client: TestClient) -> None:
+	request = type("Request", (), {"app": client.app})()
+
+	dependency = get_gateway(request)
+	gateway_client = next(dependency)
+
+	assert gateway_client.url == "http://127.0.0.1:8099/v1/returns/batch"
+	with pytest.raises(StopIteration):
+		next(dependency)
+	assert gateway_client.http.is_closed

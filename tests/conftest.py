@@ -1,4 +1,4 @@
-"""Shared fixtures: the project's real tax rules, and a way to write a variant of them."""
+"""Shared fixtures: the real tax rules, a way to write a variant of them, and a fake gateway."""
 
 from collections.abc import Callable
 from pathlib import Path
@@ -6,6 +6,7 @@ from pathlib import Path
 import pytest
 
 from payroll_pipeline.rules import TaxRules, load_rules
+from tests.fakes import FakeGateway
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 RULES_PATH = REPO_ROOT / "config" / "tax_rules.toml"
@@ -29,3 +30,9 @@ def write_rules(tmp_path: Path) -> Callable[[str, str], Path]:
 		return path
 
 	return _write
+
+
+@pytest.fixture
+def gateway() -> FakeGateway:
+	"""A fresh fake gateway with an empty idempotency store."""
+	return FakeGateway()

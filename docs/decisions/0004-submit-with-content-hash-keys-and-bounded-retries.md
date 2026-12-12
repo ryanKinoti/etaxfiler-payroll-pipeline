@@ -60,3 +60,14 @@ Option 2 re-files on every new run; option 3 re-files on every retry.
 
 Unit tests with a fake gateway (httpx `MockTransport`): 503 then 200, 429 + `Retry-After`, the retry cap, no retry on
 422, per-record rejections, same records → same key. An integration test runs against the real mock gateway.
+
+## More Information
+
+- 2026-12-12 (prover findings PA-16, PA-17): the consequence "changing the batch size changes the keys; harmless" was
+  wrong after an ambiguous failure. A batch that timed out after the gateway filed it is stored as failed; regrouping
+  its records (a new record sorting first, or a new batch size) gave a new key and filed them twice. Rule 6 is added:
+  **until a failed batch's key has been processed, its records are resent only as that same batch, under that same
+  key, before any new batch is formed.**
+- The guarantee depends on the gateway remembering keys. The provided mock forgets them on restart; our records still
+  stop a resend of anything already accepted, but a batch whose answer was lost just before such a restart could be
+  filed again. A real gateway would keep keys for a stated time; asking for that window is a "with more time" item.

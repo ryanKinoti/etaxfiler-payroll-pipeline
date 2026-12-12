@@ -13,10 +13,10 @@
 
 ```text
  plan ──▶ scaffold ──▶ tax ──▶ cleaning ──▶ pipeline ──▶ API ──▶ gateway ──▶ CLI/report ──▶ release
-  ✔          ✔          ✔         ✔            ✔          ✔        ·            ·             ·
+  ✔          ✔          ✔         ✔            ✔          ✔        ✔            ·             ·
 ```
 
-**Next:** filing with the tax gateway: batches, idempotency keys, safe retries, receipts.
+**Next:** the command line and a data-quality report for each run, and the saved output of one full run.
 
 **Blocked:** nothing. One question to Etaxfiler is open, with a default in place
 ([Q-0001](questions/0001-how-are-conflicts-counted.md)).
@@ -32,7 +32,7 @@ The precise state for agents: [scratchpad/NOW.md](scratchpad/NOW.md).
 | [decisions/](decisions/README.md) | Why the project looks the way it does (D-0001 …) |
 | [questions/](questions/README.md) | What is still undecided (Q-0001 …) |
 | [problems/](problems/README.md) | What cost time, and what to watch for |
-| [architecture/](architecture/README.md) | How one run works, its counts and its tables |
+| [architecture/](architecture/README.md) | How one run works and how it is filed with the gateway |
 | [research/](research/README.md) | How the brief was read, and what the sample file holds |
 | [features/](features/README.md) | The feature map |
 | [testing/](testing/README.md) | The critical core and how to run the tests |
