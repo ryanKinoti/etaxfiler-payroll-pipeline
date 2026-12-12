@@ -3,7 +3,7 @@ id: 2026-12-12-claude-build
 date: 2026-12-12
 agent: Claude Code (Opus 5.5)
 branch: master
-commits: ["v0.0.0 - docs(inception)", "v0.1.0-dev.1 - chore(scaffold)", "v0.1.0-dev.2 - feat(tax)", "v0.1.0-dev.3 - feat(ingest)", "v0.1.0-dev.4 - feat(pipeline)", "v0.1.0-dev.5 - feat(api)", "v0.1.0-dev.6 - feat(gateway)", "v0.1.0-dev.7 - feat(cli)"]
+commits: ["v0.0.0 - docs(inception)", "v0.1.0-dev.1 - chore(scaffold)", "v0.1.0-dev.2 - feat(tax)", "v0.1.0-dev.3 - feat(ingest)", "v0.1.0-dev.4 - feat(pipeline)", "v0.1.0-dev.5 - feat(api)", "v0.1.0-dev.6 - feat(gateway)", "v0.1.0-dev.7 - feat(cli)", "v0.1.0-dev.8 - chore(delivery)"]
 problems: [P-0001, P-0002]
 decisions: [D-0001, D-0002, D-0003, D-0004, D-0005, D-0006, D-0007]
 workstream: —
@@ -84,3 +84,11 @@ commit, and built in about 6 hours from it.
     Markdown data-quality report (also `GET /runs/{id}/report`), and the saved run in `output/sample-run/` from a fresh
     database and gateway. A smoke run found the Windows console crashing on non-ASCII output: CLI and report text made
     ASCII, streams set to replace. 268 tests, 100% coverage; seven breaks caught. Saved in `v0.1.0-dev.7 - feat(cli)`.
+22. 2026-12-12 12:34 EAT — PR #7 merged into `v0.1.x` (CI green); branch `v0.1.x--chore/delivery`.
+23. 2026-12-12 12:36 EAT — Dockerfile (two stages, non-root, health check), compose (API + gateway through the
+    launcher, ports on 127.0.0.1), `.dockerignore`, `infra/00-deployment-runbook.md`, the full README (How I worked
+    left for Ryan). Compose built and run end to end on random ports (Ryan's PyCharm runs held 8000 and 8099), then
+    removed. The runbook's backup command tested.
+24. 2026-12-12 12:38 EAT — docs-sync full: 31 docs checked; 8 fixed (PID status, roadmap and limitations; testing;
+    CI-CD link; architecture tables; D-0007 note; two README overclaims); 0 conflicts; 0 cannot verify. Saved in
+    `v0.1.0-dev.8 - chore(delivery)`.

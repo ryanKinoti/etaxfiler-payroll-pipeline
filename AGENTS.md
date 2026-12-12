@@ -2,7 +2,7 @@
 
 <!--
   The project's rulebook for every agent. Rules here; reasons in the PID. About 120 lines, under 8 KB.
-  Last synced with the PID: 2026-12-12 (PID document_version 0.1.7).
+  Last synced with the PID: 2026-12-12 (PID document_version 0.1.8).
 -->
 
 ## Project identity

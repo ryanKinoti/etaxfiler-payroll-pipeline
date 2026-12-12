@@ -57,4 +57,8 @@ report on one file.
 | `run_exceptions` | rejected or conflicting row | line number, kind, reasons (JSON list), the row as cleaned (JSON) |
 | `run_log` | cleaning fix or dropped duplicate | line number, detail (JSON) |
 
+| `run_records` | record a run delivered | which records `submit` sends for that run |
+
+The submission tables are described in [0002 Filing with the gateway](0002-gateway-submission.md).
+
 Money is `TEXT` because SQLite has no decimal type and `REAL` is a float; it is read back into `Decimal`.

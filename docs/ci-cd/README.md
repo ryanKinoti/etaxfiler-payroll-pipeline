@@ -22,4 +22,5 @@ checkout ─▶ install uv ─▶ uv sync --locked ─▶ ruff format --check �
 
 ## CD
 
-None: nothing is deployed. Running it on a server is described in `infra/00-deployment-runbook.md` (D-0007).
+None: nothing is deployed. Running it on a server is described in
+[infra/00-deployment-runbook.md](../../infra/00-deployment-runbook.md) (D-0007).
