@@ -3,7 +3,7 @@ id: 2026-12-12-claude-build
 date: 2026-12-12
 agent: Claude Code (Opus 5.5)
 branch: master
-commits: ["v0.0.0 - docs(inception)"]
+commits: ["v0.0.0 - docs(inception)", "v0.1.0-dev.1 - chore(scaffold)"]
 problems: []
 decisions: [D-0001, D-0002, D-0003, D-0004, D-0005, D-0006, D-0007]
 workstream: —
@@ -41,3 +41,6 @@ commit, and built in about 6 hours from it.
 3. 2026-12-12 10:25–10:35 EAT — created the private GitHub repo; wrote the PID, decisions, question, AGENTS.md,
    README skeleton, docs front door, feature map and this log.
 4. 2026-12-12 11:00 EAT — inception commit `v0.0.0 - docs(inception)` on `master` (T0).
+5. 2026-12-12 11:01 EAT — Ryan pushed `master`; line `v0.1.x` created and pushed; branch `v0.1.x--chore/scaffold`.
+6. 2026-12-12 11:05 EAT — scaffold built and checked (ruff, mypy, 10 tests, 100% coverage; a deliberate break caught),
+   saved in `v0.1.0-dev.1 - chore(scaffold)`.

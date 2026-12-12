@@ -57,3 +57,8 @@ step (three background prover passes: tax, pipeline, gateway).
 
 - Good, because the time goes into working, tested code, while the history still shows how Ryan works.
 - Bad, because some handbook checks (docs tool, full CI gate) do not apply; an audit would list them.
+
+## More Information
+
+- 2026-12-12: also dropped — the handbook's `test-results/` run reports; pytest's own output is the record
+  ([docs/testing/README.md](../testing/README.md)).

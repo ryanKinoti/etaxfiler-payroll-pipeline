@@ -1,14 +1,14 @@
 ---
-updated: 2026-12-12 10:31
+updated: 2026-12-12 11:05
 by: Claude Code (Opus 5.5)
 session: 2026-12-12-claude-build
 ---
 
 # NOW — Etaxfiler payroll pipeline
 
-**Branch:** `master` · **Last commit:** `v0.0.0 - docs(inception)` (the inception commit this file is saved in)
+**Branch:** `v0.1.x--chore/scaffold` · **Last commit:** `v0.1.0-dev.1 - chore(scaffold)` (the commit this file is saved in)
 **Uncommitted:** nothing
-**Docs synced through:** `v0.0.0 - docs(inception)` (2026-12-12) · **last full:** none
+**Docs synced through:** `v0.1.0-dev.1 - chore(scaffold)` (2026-12-12) · **last full:** none
 
 ## Objective
 
@@ -17,7 +17,8 @@ Build the assessment in one session, 2026-12-12 11:00–17:00 EAT, block by bloc
 
 ## In flight
 
-Nothing yet: the inception commit holds the plan, the PID, seven proposed decisions and the brief's analysis.
+Block 1 (scaffold) is committed: uv project, settings, a CLI stub, ruff (tabs), mypy strict, pytest with an 80% floor,
+CI, `.run/`, the provided files (byte-identical), testing and CI docs. Its draft PR into `v0.1.x` follows the first push.
 
 ## Open threads
 
@@ -31,4 +32,4 @@ Nothing yet: the inception commit holds the plan, the PID, seven proposed decisi
 
 ## Next step
 
-Create line `v0.1.x` from `master`, then branch `v0.1.x--chore/scaffold` and build PID Section 9, step 1.
+Merge the scaffold PR into `v0.1.x` (Ryan's yes), then branch `v0.1.x--feat/tax-calculator` for PID Section 9, step 2.

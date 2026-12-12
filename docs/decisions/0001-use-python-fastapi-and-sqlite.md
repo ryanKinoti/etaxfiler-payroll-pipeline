@@ -61,3 +61,5 @@ Several operators or files at once, or a hosted multi-user service: then Postgre
 - Versions (PyPI, checked 2026-12-11): FastAPI 0.167.0, uvicorn 0.56.0, python-multipart 0.0.34 (FastAPI needs it
   for uploads), httpx 0.29.0, Typer 0.29.3, Rich 15.0.0, pytest 9.2.0, pytest-cov 7.1.0, ruff 0.17.7, mypy 2.4.1.
 - FastAPI layout follows its "Bigger Applications" guide (APIRouter per area), checked with Context7 on 2026-12-11.
+- 2026-12-12: FastAPI 0.168.0 was released after the first check; `uv.lock` pins it (with Starlette 1.10.0 and
+  Pydantic 2.14.4).

@@ -13,10 +13,10 @@
 
 ```text
  plan ──▶ scaffold ──▶ tax ──▶ cleaning ──▶ pipeline ──▶ API ──▶ gateway ──▶ CLI/report ──▶ release
-  ✔          ·          ·         ·            ·          ·        ·            ·             ·
+  ✔          ✔          ·         ·            ·          ·        ·            ·             ·
 ```
 
-**Next:** the scaffold — the project, its checks and CI.
+**Next:** the tax calculator, with the brief's four examples and every band boundary.
 
 **Blocked:** nothing. One question to Etaxfiler is open, with a default in place
 ([Q-0001](questions/0001-how-are-conflicts-counted.md)).
@@ -34,6 +34,8 @@ The precise state for agents: [scratchpad/NOW.md](scratchpad/NOW.md).
 | [problems/](problems/README.md) | What cost time, and what to watch for |
 | [research/](research/README.md) | How the brief was read, and what the sample file holds |
 | [features/](features/README.md) | The feature map |
+| [testing/](testing/README.md) | The critical core and how to run the tests |
+| [ci-cd/](ci-cd/README.md) | What CI checks, and when |
 | [scratchpad/](scratchpad/NOW.md) | Hand-over between sessions |
 
-Folders added as the build lands: `architecture/`, `testing/`, `ci-cd/`.
+Folder added as the build lands: `architecture/`.
