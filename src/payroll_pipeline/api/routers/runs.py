@@ -5,9 +5,18 @@ from typing import Annotated, Any
 
 from fastapi import APIRouter, File, UploadFile, status
 
-from payroll_pipeline.api.deps import Db, Rules
+from payroll_pipeline.api.deps import AppSettings, Db, Gateway, Rules
 from payroll_pipeline.api.errors import ApiError
-from payroll_pipeline.api.schemas import ErrorOut, ExceptionsOut, LogEntryOut, RunLogOut, RunOut
+from payroll_pipeline.api.schemas import (
+	ErrorOut,
+	ExceptionsOut,
+	LogEntryOut,
+	RunLogOut,
+	RunOut,
+	SubmissionOut,
+	SubmissionsOut,
+)
+from payroll_pipeline.gateway.submitter import submit_run
 from payroll_pipeline.ingest.reader import decode
 from payroll_pipeline.pipeline import run_payroll
 from payroll_pipeline.storage import repository
@@ -95,3 +104,29 @@ def get_log(run_id: int, db: Db) -> RunLogOut:
 		for entry in repository.list_log(db, run_id)
 	]
 	return RunLogOut(run_id=run_id, entries=entries)
+
+
+@router.post("/{run_id}/submit", responses=NOT_FOUND)
+def submit(run_id: int, db: Db, gateway: Gateway, settings: AppSettings) -> SubmissionOut:
+	"""File the run's records not yet accepted with the tax gateway, in batches, retrying safely.
+
+	A gateway that cannot be reached does not fail the request: its batches are stored as failed and can be
+	submitted again later with the same keys.
+	"""
+	_existing_run(db, run_id)
+	result = submit_run(db, run_id, gateway, settings.gateway_batch_size)
+	return SubmissionOut(
+		run_id=run_id,
+		batches=result.batches,
+		accepted=result.accepted,
+		rejected=result.rejected,
+		failed=result.failed,
+		receipts=result.receipts,
+	)
+
+
+@router.get("/{run_id}/submissions", responses=NOT_FOUND)
+def get_submissions(run_id: int, db: Db) -> SubmissionsOut:
+	"""Every batch the run has sent: its key, attempts, receipt, and any record rejected or not sent."""
+	_existing_run(db, run_id)
+	return SubmissionsOut.model_validate({"run_id": run_id, "batches": repository.list_batches(db, run_id)})

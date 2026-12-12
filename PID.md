@@ -10,10 +10,10 @@ annexes: []
 status: active
 confidentiality: public # private on GitHub while it is built, public at submission (D-0005)
 repository: https://github.com/ryanKinoti/etaxfiler-payroll-pipeline
-document_version: 0.1.5
+document_version: 0.1.6
 created: 2026-12-12
 last_updated: 2026-12-12
-project_version: v0.1.0-dev.5
+project_version: v0.1.0-dev.6
 ---
 
 # PID — Etaxfiler payroll pipeline (assessment, Track B)
@@ -254,7 +254,8 @@ API (FastAPI) and CLI (Typer) are two doors onto the same pipeline and submitter
 
 **Project Structure:**
 
-- How one run works: [docs/architecture/0001-pipeline.md](docs/architecture/0001-pipeline.md).
+- How one run works: [docs/architecture/0001-pipeline.md](docs/architecture/0001-pipeline.md); how it is filed:
+  [docs/architecture/0002-gateway-submission.md](docs/architecture/0002-gateway-submission.md).
 - `src/payroll_pipeline/` holds the code in layers: `ingest/` (read, clean, validate, dedupe), `storage/`,
   `gateway/`, `api/`, plus `tax.py`, `rules.py`, `pipeline.py`, `report.py` and `cli.py`.
 - `config/tax_rules.toml` holds every rate; `data/` and `tools/` hold the provided file and mock gateway, unchanged.

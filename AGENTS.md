@@ -2,7 +2,7 @@
 
 <!--
   The project's rulebook for every agent. Rules here; reasons in the PID. About 120 lines, under 8 KB.
-  Last synced with the PID: 2026-12-12 (PID document_version 0.1.5).
+  Last synced with the PID: 2026-12-12 (PID document_version 0.1.6).
 -->
 
 ## Project identity
@@ -51,9 +51,9 @@ exceptions through an API and files the results with a mock gateway. **Status:**
 | Task | Command |
 | --- | --- |
 | Install | `uv sync` |
-| Run the mock gateway | `uv run python tools/mock_gateway.py` (port 8099, fixed) |
+| Run the mock gateway | `uv run python tools/mock_gateway.py` (127.0.0.1:8099, fixed); elsewhere: `uv run python tools/serve_mock_gateway.py --host 0.0.0.0 --port 8099` |
 | Run the API | `uv run payroll serve` (port 8000; `API_PORT` overrides); docs at `/docs` |
-| Run the pipeline | `uv run payroll run data/payroll_sample.csv` |
+| Run the pipeline | `uv run payroll run data/payroll_sample.csv` · file it: `POST /runs/{id}/submit` |
 | Lint | `uv run ruff check .` |
 | Format check | `uv run ruff format --check .` |
 | Type check | `uv run mypy` |

@@ -63,6 +63,50 @@ class RunLogOut(BaseModel):
 	entries: list[LogEntryOut]
 
 
+class SubmissionOut(BaseModel):
+	"""What one submit did: batches sent, records accepted, rejected by the gateway, or failed to send."""
+
+	run_id: int
+	batches: int
+	accepted: int
+	rejected: int
+	failed: int
+	receipts: list[str]
+
+
+class BatchProblemOut(BaseModel):
+	"""A record in a batch that the gateway rejected, or that could not be sent."""
+
+	kra_pin: str
+	period: str
+	outcome: str
+	reason: str | None
+
+
+class BatchOut(BaseModel):
+	"""One batch sent to the gateway and its stored receipt."""
+
+	id: int
+	idempotency_key: str
+	status: str
+	attempts: int
+	http_status: int | None
+	receipt: str | None
+	accepted: int
+	rejected: int
+	replayed: bool
+	error: str | None
+	submitted_at: str
+	problems: list[BatchProblemOut]
+
+
+class SubmissionsOut(BaseModel):
+	"""Every batch a run has sent, oldest first."""
+
+	run_id: int
+	batches: list[BatchOut]
+
+
 class MonthOut(BaseModel):
 	"""One month of one employee's pay and tax."""
 

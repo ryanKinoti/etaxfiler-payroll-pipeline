@@ -62,5 +62,38 @@ CREATE TABLE IF NOT EXISTS run_log (
 	detail       TEXT    NOT NULL   -- JSON object
 );
 
+-- Which stored records each run delivered (inserted or unchanged): what `submit` sends for that run.
+CREATE TABLE IF NOT EXISTS run_records (
+	run_id     INTEGER NOT NULL REFERENCES runs (id),
+	record_id  INTEGER NOT NULL REFERENCES payroll_records (id),
+	PRIMARY KEY (run_id, record_id)
+);
+
+-- One row per batch sent to the gateway, whatever the outcome (D-0004).
+CREATE TABLE IF NOT EXISTS submission_batches (
+	id               INTEGER PRIMARY KEY AUTOINCREMENT,
+	run_id           INTEGER NOT NULL REFERENCES runs (id),
+	idempotency_key  TEXT    NOT NULL,  -- sha256 of the batch's records: the same records always give the same key
+	status           TEXT    NOT NULL CHECK (status IN ('processed', 'failed')),
+	attempts         INTEGER NOT NULL,
+	http_status      INTEGER,           -- the last answer's status, or NULL if the gateway never answered
+	receipt          TEXT,              -- RCPT-…, when processed
+	accepted         INTEGER NOT NULL DEFAULT 0,
+	rejected         INTEGER NOT NULL DEFAULT 0,
+	replayed         INTEGER NOT NULL DEFAULT 0,  -- 1 when the gateway answered from its idempotency store
+	error            TEXT,              -- why a batch failed
+	submitted_at     TEXT    NOT NULL
+);
+
+-- Each record in each batch and what the gateway said about it. 'accepted' records are never sent again.
+CREATE TABLE IF NOT EXISTS submission_records (
+	id         INTEGER PRIMARY KEY AUTOINCREMENT,
+	batch_id   INTEGER NOT NULL REFERENCES submission_batches (id),
+	record_id  INTEGER NOT NULL REFERENCES payroll_records (id),
+	outcome    TEXT    NOT NULL CHECK (outcome IN ('accepted', 'rejected', 'failed')),
+	reason     TEXT
+);
+
 CREATE INDEX IF NOT EXISTS run_exceptions_by_run ON run_exceptions (run_id, line_number);
+CREATE INDEX IF NOT EXISTS submission_records_by_record ON submission_records (record_id, outcome);
 CREATE INDEX IF NOT EXISTS run_log_by_run ON run_log (run_id, line_number);

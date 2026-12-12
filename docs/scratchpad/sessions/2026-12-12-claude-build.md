@@ -3,7 +3,7 @@ id: 2026-12-12-claude-build
 date: 2026-12-12
 agent: Claude Code (Opus 5.5)
 branch: master
-commits: ["v0.0.0 - docs(inception)", "v0.1.0-dev.1 - chore(scaffold)", "v0.1.0-dev.2 - feat(tax)", "v0.1.0-dev.3 - feat(ingest)", "v0.1.0-dev.4 - feat(pipeline)", "v0.1.0-dev.5 - feat(api)"]
+commits: ["v0.0.0 - docs(inception)", "v0.1.0-dev.1 - chore(scaffold)", "v0.1.0-dev.2 - feat(tax)", "v0.1.0-dev.3 - feat(ingest)", "v0.1.0-dev.4 - feat(pipeline)", "v0.1.0-dev.5 - feat(api)", "v0.1.0-dev.6 - feat(gateway)"]
 problems: [P-0001, P-0002]
 decisions: [D-0001, D-0002, D-0003, D-0004, D-0005, D-0006, D-0007]
 workstream: —
@@ -68,3 +68,13 @@ commit, and built in about 6 hours from it.
     `.run/api`): 193 tests, 100% coverage; nine breaks caught (one only after a wiring test was added). A live run in
     PyCharm found uvicorn's access log printing full PINs: masked and logged as P-0002. Starlette 1.10 warns that its
     test client prefers `httpx2`: left for Ryan. Saved in `v0.1.0-dev.5 - feat(api)`.
+17. 2026-12-12 12:02 EAT — PR #5 merged into `v0.1.x` (CI green); branch `v0.1.x--feat/gateway-submission`.
+18. 2026-12-12 12:09 EAT — gateway client (same-key retries, Retry-After, cap), submitter (content-hash keys, pending
+    records only, per-batch transactions), submit endpoints, `tools/serve_mock_gateway.py`. Live against the real
+    gateway: 5 batches through one 503 and one 429, 47 accepted; a fresh database replayed all 5. 239 tests, 100%
+    coverage; twelve breaks caught. Prover pass started in the background.
+19. 2026-12-12 12:20 EAT — prover verdict "not proven": PA-16/17, a batch that timed out after filing was regrouped
+    later (a new record sorting first, or a new batch size), giving a new key and filing 10 records twice; B14, the
+    run link for unchanged records was untested. Fixed: unresolved failed batches are resent whole before new
+    batching; D-0004 note; docstrings corrected. 243 tests, 100% coverage; each fix proven by undoing it. Prover not
+    re-run. Saved in `v0.1.0-dev.6 - feat(gateway)`.
