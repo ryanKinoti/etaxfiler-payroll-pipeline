@@ -1,0 +1,15 @@
+{
+  "id": 1,
+  "file_name": "payroll_sample.csv",
+  "file_sha256": "06478ced9c1b1075c4c39bd9cea6663e22f79fa734da97c2d3584c53fbee4026",
+  "started_at": "2026-12-12T09:31:25+00:00",
+  "rows_read": 64,
+  "loaded": 47,
+  "inserted": 47,
+  "unchanged": 0,
+  "rejected": 11,
+  "duplicates": 2,
+  "conflicts": 4,
+  "conflict_groups": 2,
+  "fixes": 5
+}

@@ -4,6 +4,7 @@ import sqlite3
 from typing import Annotated, Any
 
 from fastapi import APIRouter, File, UploadFile, status
+from fastapi.responses import PlainTextResponse
 
 from payroll_pipeline.api.deps import AppSettings, Db, Gateway, Rules
 from payroll_pipeline.api.errors import ApiError
@@ -19,6 +20,7 @@ from payroll_pipeline.api.schemas import (
 from payroll_pipeline.gateway.submitter import submit_run
 from payroll_pipeline.ingest.reader import decode
 from payroll_pipeline.pipeline import run_payroll
+from payroll_pipeline.report import render_report
 from payroll_pipeline.storage import repository
 
 router = APIRouter(prefix="/runs", tags=["runs"])
@@ -130,3 +132,12 @@ def get_submissions(run_id: int, db: Db) -> SubmissionsOut:
 	"""Every batch the run has sent: its key, attempts, receipt, and any record rejected or not sent."""
 	_existing_run(db, run_id)
 	return SubmissionsOut.model_validate({"run_id": run_id, "batches": repository.list_batches(db, run_id)})
+
+
+@router.get("/{run_id}/report", response_class=PlainTextResponse, responses=NOT_FOUND)
+def get_report(run_id: int, db: Db) -> PlainTextResponse:
+	"""The run's data-quality report, as Markdown."""
+	text = render_report(db, run_id)
+	if text is None:
+		raise ApiError(404, "run_not_found", f"No run with id {run_id}.")
+	return PlainTextResponse(text, media_type="text/markdown; charset=utf-8")

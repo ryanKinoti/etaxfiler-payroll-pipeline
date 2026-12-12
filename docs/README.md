@@ -13,10 +13,10 @@
 
 ```text
  plan ──▶ scaffold ──▶ tax ──▶ cleaning ──▶ pipeline ──▶ API ──▶ gateway ──▶ CLI/report ──▶ release
-  ✔          ✔          ✔         ✔            ✔          ✔        ✔            ·             ·
+  ✔          ✔          ✔         ✔            ✔          ✔        ✔            ✔             ·
 ```
 
-**Next:** the command line and a data-quality report for each run, and the saved output of one full run.
+**Next:** Docker compose and a server runbook, the full README, and the release.
 
 **Blocked:** nothing. One question to Etaxfiler is open, with a default in place
 ([Q-0001](questions/0001-how-are-conflicts-counted.md)).

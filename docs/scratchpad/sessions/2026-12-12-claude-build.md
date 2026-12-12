@@ -3,7 +3,7 @@ id: 2026-12-12-claude-build
 date: 2026-12-12
 agent: Claude Code (Opus 5.5)
 branch: master
-commits: ["v0.0.0 - docs(inception)", "v0.1.0-dev.1 - chore(scaffold)", "v0.1.0-dev.2 - feat(tax)", "v0.1.0-dev.3 - feat(ingest)", "v0.1.0-dev.4 - feat(pipeline)", "v0.1.0-dev.5 - feat(api)", "v0.1.0-dev.6 - feat(gateway)"]
+commits: ["v0.0.0 - docs(inception)", "v0.1.0-dev.1 - chore(scaffold)", "v0.1.0-dev.2 - feat(tax)", "v0.1.0-dev.3 - feat(ingest)", "v0.1.0-dev.4 - feat(pipeline)", "v0.1.0-dev.5 - feat(api)", "v0.1.0-dev.6 - feat(gateway)", "v0.1.0-dev.7 - feat(cli)"]
 problems: [P-0001, P-0002]
 decisions: [D-0001, D-0002, D-0003, D-0004, D-0005, D-0006, D-0007]
 workstream: —
@@ -78,3 +78,9 @@ commit, and built in about 6 hours from it.
     run link for unchanged records was untested. Fixed: unresolved failed batches are resent whole before new
     batching; D-0004 note; docstrings corrected. 243 tests, 100% coverage; each fix proven by undoing it. Prover not
     re-run. Saved in `v0.1.0-dev.6 - feat(gateway)`.
+20. 2026-12-12 12:25 EAT — PR #6 merged into `v0.1.x` (CI green, including the real-gateway test); branch
+    `v0.1.x--feat/cli-report`.
+21. 2026-12-12 12:32 EAT — CLI (`run --submit`, `submit`, `runs`, `exceptions`, `employee`, `report`, `export`), the
+    Markdown data-quality report (also `GET /runs/{id}/report`), and the saved run in `output/sample-run/` from a fresh
+    database and gateway. A smoke run found the Windows console crashing on non-ASCII output: CLI and report text made
+    ASCII, streams set to replace. 268 tests, 100% coverage; seven breaks caught. Saved in `v0.1.0-dev.7 - feat(cli)`.
