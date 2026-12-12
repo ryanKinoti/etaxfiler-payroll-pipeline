@@ -2,7 +2,7 @@
 
 <!--
   The project's rulebook for every agent. Rules here; reasons in the PID. About 120 lines, under 8 KB.
-  Last synced with the PID: 2026-12-12 (PID document_version 0.1.2).
+  Last synced with the PID: 2026-12-12 (PID document_version 0.1.3).
 -->
 
 ## Project identity
@@ -111,3 +111,5 @@ Branches: stable master · line v0.1.x · work v0.1.x--<type>/<what> · merged b
 - The mock gateway forgets idempotency keys when restarted; our submission records are the real guard. (D-0004)
 - A plain TOML number loads as a float: keep rates as strings. (D-0002)
 - Ruff must not lint `tools/mock_gateway.py` (provided code, dense style). (D-0005)
+- PyCharm's runner exits 1 if a run config passes `--cov`; IDE coverage uses "Run with Coverage". After editing
+  a `.run/` file outside the IDE, reload it there. Count `testFailed` in the IDE log, not the exit code. (P-0001)

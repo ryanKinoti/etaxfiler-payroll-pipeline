@@ -13,10 +13,10 @@
 
 ```text
  plan ──▶ scaffold ──▶ tax ──▶ cleaning ──▶ pipeline ──▶ API ──▶ gateway ──▶ CLI/report ──▶ release
-  ✔          ✔          ✔         ·            ·          ·        ·            ·             ·
+  ✔          ✔          ✔         ✔            ·          ·        ·            ·             ·
 ```
 
-**Next:** cleaning and validating the payroll rows, each fix logged and each rejection explained.
+**Next:** duplicates, conflicts and storage, so a re-run of the same file changes nothing.
 
 **Blocked:** nothing. One question to Etaxfiler is open, with a default in place
 ([Q-0001](questions/0001-how-are-conflicts-counted.md)).

@@ -3,8 +3,8 @@ id: 2026-12-12-claude-build
 date: 2026-12-12
 agent: Claude Code (Opus 5.5)
 branch: master
-commits: ["v0.0.0 - docs(inception)", "v0.1.0-dev.1 - chore(scaffold)", "v0.1.0-dev.2 - feat(tax)"]
-problems: []
+commits: ["v0.0.0 - docs(inception)", "v0.1.0-dev.1 - chore(scaffold)", "v0.1.0-dev.2 - feat(tax)", "v0.1.0-dev.3 - feat(ingest)"]
+problems: [P-0001]
 decisions: [D-0001, D-0002, D-0003, D-0004, D-0005, D-0006, D-0007]
 workstream: —
 outcome: in-progress
@@ -50,3 +50,8 @@ commit, and built in about 6 hours from it.
    guard "taxable = gross - rounded deductions", PAYE half-up, `tax_year = true` or a non-table band. Four tests
    added, each catching its break; docstring fixed. 56 tests, 100% coverage. Prover not re-run.
    Saved in `v0.1.0-dev.2 - feat(tax)`.
+10. 2026-12-12 11:25 EAT — PR #2 merged into `v0.1.x` (CI green); branch `v0.1.x--feat/cleaning-validation`.
+11. 2026-12-12 11:29 EAT — reader, cleaning and validation built: 143 tests, 100% coverage. The sample gives exactly the
+    11 rejections and 5 fixes of the hand analysis. Tests caught a real bug ("KSHS" matched as "KSH"); one break
+    ("any first PIN letter") was missed until a test was added; all 11 breaks now caught. P-0001 logged (PyCharm
+    runner and `--cov`). Saved in `v0.1.0-dev.3 - feat(ingest)`.

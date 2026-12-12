@@ -8,4 +8,4 @@ Each ID links to its record.
 
 | ID | Title | Severity | Status | First noticed | Resolved | Watch for (the symptom) | Lesson (one line) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| none yet | | | | | | | |
+| [P-0001](0001-pycharm-runner-crashes-on-cov-arguments.md) | PyCharm's test runner exits 1 when the run configuration passes --cov | 🟢 minor | resolved | 2026-12-12 | 2026-12-12 | `KeyError: 'name'` in teamcity/pytest_plugin.py; IDE exit 1 with every test passed | Keep --cov out of IDE run configs; reload .run/ files in the IDE after editing them outside it |
