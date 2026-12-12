@@ -18,14 +18,14 @@ revisit_when: the project outgrows one file per run, or needs more than one writ
 ## Context and Problem Statement
 
 The brief allows a Python (FastAPI, Flask, Django) or Node.js (Express, Fastify, NestJS) backend and any database.
-The reviewer must run it on their own machine, and Ryan must explain and change it live in a 45-minute interview.
+The reviewer must run it on their own machine, and I must explain and change it live in a 45-minute interview.
 
 ## Decision Drivers
 
 - Exact money maths (the brief forbids floating point).
 - Starts first time on a reviewer's machine, with few commands.
 - Small enough to explain line by line; no framework magic.
-- Ryan's daily language is Python; the live change happens under time pressure.
+- Python is my daily language; the live change happens under time pressure.
 
 ## Considered Options
 

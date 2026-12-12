@@ -17,7 +17,7 @@ revisit_when: Etaxfiler's own code style is known, or a reviewer objects
 
 ## Context and Problem Statement
 
-Ryan's standard is tabs. PEP 8, and most Python reviewers, expect four spaces. The repository will be public.
+My standard is tabs. PEP 8, and most Python reviewers, expect four spaces. The repository will be public.
 
 ## Considered Options
 
@@ -26,7 +26,7 @@ Ryan's standard is tabs. PEP 8, and most Python reviewers, expect four spaces. T
 
 ## Decision Outcome
 
-**Chosen option:** 1, Ryan's choice (2026-12-11): consistent with all his other work.
+**Chosen option:** 1, my choice (2026-12-11): consistent with all my other work.
 
 **Confidence:** medium — a reviewer may notice it; the formatter makes it consistent, and `pyproject.toml` shows it
 is deliberate.

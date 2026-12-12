@@ -2,7 +2,7 @@
 
 <!--
   The project's rulebook for every agent. Rules here; reasons in the PID. About 120 lines, under 8 KB.
-  Last synced with the PID: 2026-12-13 (PID document_version 0.1.9).
+  Last synced with the PID: 2026-12-13 (PID document_version 0.1.10).
 -->
 
 ## Project identity
@@ -11,12 +11,12 @@
 | ---------- | ----- |
 | Kind       | personal (a technical assessment for the Etaxfiler internship, Track B) |
 | Owner      | Ryan Kinoti |
-| Trading as | Ryan (personal project) |
+| Trading as | — (personal project) |
 | Client     | — |
 | Built on   | — |
 | Serves     | — |
 | Shipping   | — |
-| Local path | `interviews\etaxfiler` (outside the handbook's table, D-0005) |
+| Local path | `interviews\etaxfiler` (D-0005) |
 | GitHub     | `ryanKinoti/etaxfiler-payroll-pipeline` (private · public at submission) |
 | Deployment | none yet · Docker compose + `infra/00-deployment-runbook.md`, no live deploy (D-0007) |
 | Distribution | release only |
@@ -63,9 +63,9 @@ exceptions through an API and files the results with a mock gateway. **Status:**
 
 Commit checks: lint, format check, type check, test — all must pass.
 
-Versions: one number in `pyproject.toml` and the PID `project_version`, `vX.Y.Z-dev.N` toward the next release
-(`versioning`); PEP 440 spells `v0.1.0-dev.3` as `0.1.0.dev3` in `pyproject.toml`.
-Branches: stable master · line v0.1.x · work v0.1.x--<type>/<what> · merged by PR with a merge commit (`git-branch`).
+Versions: one number in `pyproject.toml` (and `uv.lock`) and the PID `project_version`; every commit is
+`vX.Y.Z-dev.N` toward the next release, a release is the plain `vX.Y.Z`; PEP 440 spells `v0.1.0-dev.3` as `0.1.0.dev3`.
+Branches: stable master · line v0.1.x · work v0.1.x--<type>/<what> · merged by PR with a merge commit.
 
 ## Rules
 

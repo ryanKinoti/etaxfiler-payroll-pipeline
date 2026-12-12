@@ -86,6 +86,6 @@ the repository.
 4. **A submission queue** that keeps retrying in the background, instead of a long `POST /submit` request.
 5. **Monitoring**: uptime on `/health`, alerts on failed batches, and a tested restore of the backups.
 
-Against Ryan's criteria for hosting: one small VM is the least cost; ports on 127.0.0.1 behind HTTPS and a login is the
-security baseline; the data stays in one volume on a machine the client owns; and compose plus a tagged release moves
-to any Docker host unchanged.
+Against my criteria for hosting (least cost, security, data ownership, transferability): one small VM is the least
+cost; ports on 127.0.0.1 behind HTTPS and a login is the security baseline; the data stays in one volume on a machine
+the client owns; and compose plus a tagged release moves to any Docker host unchanged.

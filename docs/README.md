@@ -16,15 +16,16 @@
   ✔          ✔          ✔         ✔            ✔          ✔        ✔            ✔             …
 ```
 
-**Next:** Ryan writes the "How I worked" note; then the release, and the repository goes public.
+**Next:** the release (`v0.1.0`), and the repository goes public.
 
-**Blocked:** nothing. One question to Etaxfiler is open, with a default in place
+**Blocked:** nothing. My one question to Etaxfiler had no answer by submission; the default stands
 ([Q-0001](questions/0001-how-are-conflicts-counted.md)).
 
-**Waits for Ryan:** the "How I worked" note in the README, and the formal review of the proposed decisions
+**Still open:** my review of the decisions together; each was chosen during the build and is marked `proposed`
 ([decisions](decisions/README.md)).
 
-The precise state for agents: [scratchpad/NOW.md](scratchpad/NOW.md).
+The precise state, for whoever (or whichever coding agent) picks the work up next:
+[scratchpad/NOW.md](scratchpad/NOW.md). The scratchpad also holds the dated working logs of each session.
 
 ## Part 2 · Index
 

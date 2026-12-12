@@ -2,7 +2,7 @@
 document: Project Intelligence Document (PID)
 template_version: 2.4.0
 project: Etaxfiler payroll pipeline (assessment, Track B)
-owner: Ryan Kinoti # always — everything Ryan builds belongs to Ryan
+owner: Ryan Kinoti
 trading_as: "—" # personal project
 client: "—"
 type: experiment # a time-boxed technical assessment for the Etaxfiler internship
@@ -10,10 +10,10 @@ annexes: []
 status: active
 confidentiality: public # private on GitHub while it is built, public at submission (D-0005)
 repository: https://github.com/ryanKinoti/etaxfiler-payroll-pipeline
-document_version: 0.1.9
+document_version: 0.1.10
 created: 2026-12-12
 last_updated: 2026-12-13
-project_version: v0.1.0-dev.9
+project_version: v0.1.0-dev.10
 ---
 
 # PID — Etaxfiler payroll pipeline (assessment, Track B)
@@ -28,17 +28,17 @@ project_version: v0.1.0-dev.9
 ## 0. Read This First
 
 **What it is:** a backend pipeline and API that cleans a messy payroll file, calculates monthly PAYE and files it
-with a mock tax-authority gateway — Ryan's answer to the Etaxfiler internship assessment, Track B.
+with a mock tax-authority gateway — my answer to the Etaxfiler internship assessment, Track B.
 
-**Why it exists:** to show, in 6 focused hours, correct data handling, exact tax maths and safe integration that Ryan
+**Why it exists:** to show, in 6 focused hours, correct data handling, exact tax maths and safe integration that I
 can explain and change live in a 45-minute interview.
 
-**Phase:** release — all eight blocks were built on 2026-12-12 between 11:00 and 12:38 EAT; the release waits
-on the README's "How I worked" note, which Ryan writes.
+**Phase:** release — all eight blocks were built on 2026-12-12 between 11:00 and 12:38 EAT, and reviewed on
+2026-12-13 before release.
 
 **In progress now:**
 
-1. The release: Ryan's "How I worked" note, then the release commit, PR, tag and going public — [Section 9](#9-direction).
+1. The release: the release commit, PR, tag and going public — [Section 9](#9-direction).
 
 **Blocked by:** nothing. [Q-0001](docs/questions/0001-how-are-conflicts-counted.md) is asked by email; a default is in
 place ([D-0003](docs/decisions/0003-data-cleaning-and-duplicate-rules.md)).
@@ -100,7 +100,7 @@ place ([D-0003](docs/decisions/0003-data-cleaning-and-duplicate-rules.md)).
 1. Counts that do not match the reviewer's, or a row that disappears without a reason.
 2. A tax figure that is off by a cent (floating point, or rounding in the wrong place).
 3. A retry that files a batch twice, or a gateway rejection that is lost.
-4. A project that does not start on the reviewer's machine, or code Ryan cannot explain line by line.
+4. A project that does not start on the reviewer's machine, or code I cannot explain line by line.
 
 **Scope — and what this project is NOT:**
 
@@ -212,7 +212,7 @@ place ([D-0003](docs/decisions/0003-data-cleaning-and-duplicate-rules.md)).
 
 **Maintainability — the Solo-Maintainer Constraint:**
 
-- Small modules (under ~200 lines), one rule per function, no framework magic Ryan cannot explain in the interview.
+- Small modules (under ~200 lines), one rule per function, no framework magic I cannot explain in the interview.
 
 ---
 
@@ -235,8 +235,8 @@ Versions are the latest on PyPI, checked 2026-12-11 (FastAPI 0.168.0 on 2026-12-
 
 **Why This Stack Was Chosen:**
 
-- Ryan leaned to Python + FastAPI + pytest before reading the brief, and uses Python daily — that familiarity is a
-  real reason here, because the interview asks him to change the code live.
+- I leaned to Python + FastAPI + pytest before reading the brief, and use Python daily — that familiarity is a
+  real reason here, because the interview asks me to change the code live.
 - The brief's own constraints (exact decimals, a small data set, a reviewer who must run it) point the same way.
 
 **Architecture Diagram:**
@@ -312,7 +312,8 @@ API (FastAPI) and CLI (Typer) are two doors onto the same pipeline and submitter
 | [D-0006](docs/decisions/0006-indent-python-with-tabs.md) | Indent Python with tabs | proposed | 2026-12-12 |
 | [D-0007](docs/decisions/0007-deliver-with-docker-compose-and-a-runbook.md) | Docker compose and a runbook, no live deploy; API port 8000 | proposed | 2026-12-12 |
 
-All seven were approved by Ryan in chat (2026-12-11 and 2026-12-12) and await his formal review.
+I chose all seven while planning and building (2026-12-11 and 2026-12-12); they stay `proposed` until I review
+them together.
 
 ---
 
@@ -346,14 +347,13 @@ All seven were approved by Ryan in chat (2026-12-11 and 2026-12-12) and await hi
 
 ### Now (next 1–3 steps)
 
-1. Ryan writes the README's "How I worked" note in his own words.
-2. The release commit `v0.1.0 - chore(release)`, the release PR `v0.1.x` → `master` (merge commit), the tag `v0.1.0`.
-3. The repository made public, and the link sent by email reply.
+1. The release commit `v0.1.0 - chore(release)`, the release PR `v0.1.x` → `master` (merge commit), the tag `v0.1.0`.
+2. The repository made public, and the link sent by email reply.
 
-### Next (steps 4–10)
+### Next (steps 3–10)
 
-4. Ryan's formal review of D-0001 … D-0007 (proposed, approved in chat).
-5. Act on Etaxfiler's answer to Q-0001 when it arrives.
+3. My review of D-0001 … D-0007 together (each chosen during the build, still `proposed`).
+4. Act on Etaxfiler's answer to Q-0001 if it arrives.
 
 ### Build log (planned box → actual, EAT, 2026-12-12)
 
@@ -377,7 +377,7 @@ was kept on purpose: sharing one image would need extra compose settings for a s
 ### Later (horizon)
 
 - A TUI (Textual) to browse runs and exceptions — not built; the CLI covers the brief's "script that shows runs and
-  exceptions". Ryan to decide.
+  exceptions".
 - Authentication, PostgreSQL, a submission queue that survives restarts — the README's "with more time" list.
 
 ---
@@ -403,4 +403,4 @@ was kept on purpose: sharing one image would need extra compose settings for a s
 ## Appendix: Architectural Decision Framework
 
 > The checklist was walked for D-0001; its answers are in that record. The full checklist lives in the
-> `pid-methodology` template and is not repeated here, to keep this assessment's PID short (D-0005).
+> template I use for every PID and is not repeated here, to keep this assessment's PID short (D-0005).

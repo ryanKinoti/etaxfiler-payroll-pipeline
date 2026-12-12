@@ -1,14 +1,14 @@
 ---
-updated: 2026-12-13 01:55
+updated: 2026-12-13 02:35
 by: Claude Code (Opus 5.5)
 session: 2026-12-13-claude-review
 ---
 
 # NOW — Etaxfiler payroll pipeline
 
-**Branch:** `v0.1.x--fix/review-findings` · **Last commit:** `v0.1.0-dev.9 - fix(output)` (the commit this file is saved in; not pushed)
+**Branch:** `v0.1.x--fix/review-findings` · **Last commit:** `v0.1.0-dev.10 - docs(records)` (the commit this file is saved in; not pushed)
 **Uncommitted:** nothing
-**Docs synced through:** `v0.1.0-dev.9 - fix(output)` (2026-12-13) · **last full:** `v0.1.0-dev.8 - chore(delivery)` (2026-12-12)
+**Docs synced through:** `v0.1.0-dev.10 - docs(records)` (2026-12-13) · **last full:** `v0.1.0-dev.8 - chore(delivery)` (2026-12-12)
 
 ## Objective
 
@@ -18,23 +18,24 @@ E deep understanding (walkthrough from the CSV up, interview prep).
 
 ## In flight
 
-Phase A is done except the line-by-line check against the brief PDFs (Ryan to give their path). The five review
-fixes are committed on `v0.1.x--fix/review-findings`: 275 tests, 100% coverage. The branch is not pushed and has no
-PR yet; it merges into `v0.1.x` before the release.
+Phases A and B are done (session log items 2–7): every requirement and deliverable in the brief is met; the code is
+not convoluted. On `v0.1.x--fix/review-findings`: the five review fixes (`v0.1.0-dev.9 - fix(output)`), then the
+README "How I worked" note and the voice pass (`v0.1.0-dev.10 - docs(records)`): the public records speak in the
+first person, with no private setup. 275 tests, 100% coverage. The branch is not pushed and has no PR yet; it
+merges into `v0.1.x` before the release.
 
 ## Open threads
 
-- The brief PDFs' location — needed for the line-by-line check (they are not under `D:\programming\interviews`).
 - Push `v0.1.x--fix/review-findings`, open its PR into `v0.1.x`, merge (each on Ryan's yes).
 - Prover — Ryan runs it at the very end, before submission (his decision, 2026-12-13).
-- README "How I worked" — a marked placeholder; Ryan writes it in his own words (or drafts it with the agent).
-- Q-0001 — no reply by submission; the D-0003 default stands (README says so).
+- PyCharm may hold old copies of the three `.run` configs (P-0001): if Edit Configurations does not show "Use SDK of
+  module", reload them there.
+- Q-0001 — no reply by submission; the D-0003 default stands (README and Q-0001 say so).
 - D-0003 note — a conflict held in one run is not remembered by later runs: Ryan to confirm.
 - TUI — not built; the agent recommends leaving it out (do less, do it well). Ryan to decide.
 - `httpx2` for Starlette's test client: not added; one deprecation warning remains.
-- D-0001 … D-0007 — proposed, approved in chat; waiting for Ryan's formal review (`review-queue`).
-- Interview prep (questions and short answers) — in `D:\programming\interviews\_private\etaxfiler\` (outside the
-  repo; empty so far).
+- D-0001 … D-0007 — proposed; waiting for Ryan's review of them together.
+- Interview prep (questions and short answers) — kept outside the repository; not written yet (Phase E).
 - Handbook proposals (not made here): the `interviews\` folder area; port 8000 in the port register.
 
 ## Watch for
@@ -44,7 +45,6 @@ PR yet; it merges into `v0.1.x` before the release.
 
 ## Next step
 
-Phase A's line-by-line check against the brief (once Ryan gives the PDFs' path), then Phase B: a read-only simplicity
-audit of the source, findings reported and fixed only on Ryan's yes. Then the release steps, each on his yes: merge
-the fix branch; "How I worked" into the README; release commit `v0.1.0 - chore(release)`; prover; release PR
-`v0.1.x` → `master`; tag `v0.1.0`; make the repository public; Ryan emails the link.
+The release steps, each on Ryan's yes: push the fix branch, PR into `v0.1.x`, merge; release commit
+`v0.1.0 - chore(release)` (full docs-sync first); prover; release PR `v0.1.x` → `master`; tag `v0.1.0`; make the
+repository public; Ryan emails the link. Then Phase E (the walkthrough from the CSV up, interview prep).

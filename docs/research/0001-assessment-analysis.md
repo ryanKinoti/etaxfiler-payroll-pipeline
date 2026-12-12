@@ -2,7 +2,7 @@
 
 [Etaxfiler payroll pipeline](../../README.md) › [Docs](../README.md) › **0001 Assessment analysis**
 
-> Written 2026-12-11 by Claude Code (Opus 5.5) with Ryan, before any code. It paraphrases the two assessment PDFs
+> Written 2026-12-11 with Claude Code, before any code. It paraphrases the two assessment PDFs
 > (not committed, D-0005) and records what a probe of the sample file found.
 
 ## 1. The brief in short

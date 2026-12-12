@@ -1,4 +1,4 @@
-# One job, four checks: format, lint, types, tests with coverage (D-0005: a plain CI, not the full handbook standard).
+# One job, four checks: format, lint, types, tests with coverage (D-0005: a plain CI for this assessment).
 # Work branches are tested through their pull request only; the release line and master on push.
 name: CI
 
